@@ -172,135 +172,135 @@ sonarqube-sast:
 #   tags:
 #     - docker
 
-# ── STAGE 5: QUALITY GATE ─────────────────────────────────
-quality-gate:
-  stage: quality-gate
-  image: python:3.11-slim
-  script:
-    - echo "🚦 Checking SonarQube Quality Gate..."
-    - pip install requests --quiet
-    - cat > check_gate.py << 'PYEOF'
-import requests
-import sys
-import os
-import json
+# # ── STAGE 5: QUALITY GATE ─────────────────────────────────
+# quality-gate:
+#   stage: quality-gate
+#   image: python:3.11-slim
+#   script:
+#     - echo "🚦 Checking SonarQube Quality Gate..."
+#     - pip install requests --quiet
+#     - cat > check_gate.py << 'PYEOF'
+# import requests
+# import sys
+# import os
+# import json
 
-sonar_url = os.environ.get("SONAR_HOST_URL", "http://sonarqube:9000")
-sonar_token = os.environ.get("SONAR_TOKEN", "")
-project_key = "devops-security-lab"
+# sonar_url = os.environ.get("SONAR_HOST_URL", "http://sonarqube:9000")
+# sonar_token = os.environ.get("SONAR_TOKEN", "")
+# project_key = "devops-security-lab"
 
-response = requests.get(
-    f"{sonar_url}/api/qualitygates/project_status",
-    params={"projectKey": project_key},
-    auth=(sonar_token, "")
-)
+# response = requests.get(
+#     f"{sonar_url}/api/qualitygates/project_status",
+#     params={"projectKey": project_key},
+#     auth=(sonar_token, "")
+# )
 
-data = response.json()
-status = data.get("projectStatus", {}).get("status", "UNKNOWN")
+# data = response.json()
+# status = data.get("projectStatus", {}).get("status", "UNKNOWN")
 
-print(f"\n{'='*50}")
-print(f"Quality Gate Status: {status}")
+# print(f"\n{'='*50}")
+# print(f"Quality Gate Status: {status}")
 
-conditions = data.get("projectStatus", {}).get("conditions", [])
-for c in conditions:
-    icon = "✅" if c["status"] == "OK" else "❌"
-    print(f"{icon} {c['metricKey']}: {c.get('actualValue','N/A')} (threshold: {c.get('errorThreshold','N/A')})")
+# conditions = data.get("projectStatus", {}).get("conditions", [])
+# for c in conditions:
+#     icon = "✅" if c["status"] == "OK" else "❌"
+#     print(f"{icon} {c['metricKey']}: {c.get('actualValue','N/A')} (threshold: {c.get('errorThreshold','N/A')})")
 
-with open("quality-gate-result.json", "w") as f:
-    json.dump(data, f, indent=2)
+# with open("quality-gate-result.json", "w") as f:
+#     json.dump(data, f, indent=2)
 
-print(f"{'='*50}\n")
+# print(f"{'='*50}\n")
 
-if status == "ERROR":
-    print("❌ Quality Gate FAILED")
-    sys.exit(1)
-else:
-    print("✅ Quality Gate PASSED")
-PYEOF
-    - python check_gate.py
-  artifacts:
-    name: "quality-gate-$CI_COMMIT_SHORT_SHA"
-    when: always
-    paths:
-      - quality-gate-result.json
-    expire_in: 1 week
-  dependencies:
-    - sonarqube-sast
-  tags:
-    - docker
+# if status == "ERROR":
+#     print("❌ Quality Gate FAILED")
+#     sys.exit(1)
+# else:
+#     print("✅ Quality Gate PASSED")
+# PYEOF
+#     - python check_gate.py
+#   artifacts:
+#     name: "quality-gate-$CI_COMMIT_SHORT_SHA"
+#     when: always
+#     paths:
+#       - quality-gate-result.json
+#     expire_in: 1 week
+#   dependencies:
+#     - sonarqube-sast
+#   tags:
+#     - docker
 
-# ── STAGE 6: FINAL REPORT ─────────────────────────────────
-generate-report:
-  stage: report
-  image: python:3.11-slim
-  when: always
-  script:
-    - echo "📋 Generating final pipeline security report..."
-    - cat > generate_report.py << 'PYEOF'
-import json
-import os
-from datetime import datetime
+# # ── STAGE 6: FINAL REPORT ─────────────────────────────────
+# generate-report:
+#   stage: report
+#   image: python:3.11-slim
+#   when: always
+#   script:
+#     - echo "📋 Generating final pipeline security report..."
+#     - cat > generate_report.py << 'PYEOF'
+# import json
+# import os
+# from datetime import datetime
 
-commit = os.environ.get("CI_COMMIT_SHORT_SHA", "N/A")
-branch = os.environ.get("CI_COMMIT_BRANCH", "main")
-pipeline_id = os.environ.get("CI_PIPELINE_ID", "N/A")
+# commit = os.environ.get("CI_COMMIT_SHORT_SHA", "N/A")
+# branch = os.environ.get("CI_COMMIT_BRANCH", "main")
+# pipeline_id = os.environ.get("CI_PIPELINE_ID", "N/A")
 
-# Load quality gate results
-qg_status = "N/A"
-try:
-    with open("quality-gate-result.json") as f:
-        qg_data = json.load(f)
-        qg_status = qg_data.get("projectStatus", {}).get("status", "N/A")
-except:
-    pass
+# # Load quality gate results
+# qg_status = "N/A"
+# try:
+#     with open("quality-gate-result.json") as f:
+#         qg_data = json.load(f)
+#         qg_status = qg_data.get("projectStatus", {}).get("status", "N/A")
+# except:
+#     pass
 
-# Load LLM results
-llm_summary = ""
-try:
-    with open("llm-security-report.txt") as f:
-        llm_summary = f.read()[:500] + "..."
-except:
-    llm_summary = "LLM report not available"
+# # Load LLM results
+# llm_summary = ""
+# try:
+#     with open("llm-security-report.txt") as f:
+#         llm_summary = f.read()[:500] + "..."
+# except:
+#     llm_summary = "LLM report not available"
 
-report = f"""
-╔══════════════════════════════════════════════════════════╗
-║         DEVSECOPS PIPELINE - FINAL SECURITY REPORT       ║
-╚══════════════════════════════════════════════════════════╝
+# report = f"""
+# ╔══════════════════════════════════════════════════════════╗
+# ║         DEVSECOPS PIPELINE - FINAL SECURITY REPORT       ║
+# ╚══════════════════════════════════════════════════════════╝
 
-Pipeline ID  : {pipeline_id}
-Commit       : {commit}
-Branch       : {branch}
-Generated    : {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
+# Pipeline ID  : {pipeline_id}
+# Commit       : {commit}
+# Branch       : {branch}
+# Generated    : {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
 
-┌─────────────────────────────────────────────────────────┐
-│ STAGE RESULTS                                           │
-├─────────────────────────────────────────────────────────┤
-│ ✅ Build          : Docker image created                 │
-│ ✅ Unit Tests     : Passed with coverage report          │
-│ ✅ SAST Scan      : SonarQube analysis complete          │
-│ ✅ LLM Analysis   : AI security review complete          │
-│ 🚦 Quality Gate   : {qg_status:<36}│
-└─────────────────────────────────────────────────────────┘
+# ┌─────────────────────────────────────────────────────────┐
+# │ STAGE RESULTS                                           │
+# ├─────────────────────────────────────────────────────────┤
+# │ ✅ Build          : Docker image created                 │
+# │ ✅ Unit Tests     : Passed with coverage report          │
+# │ ✅ SAST Scan      : SonarQube analysis complete          │
+# │ ✅ LLM Analysis   : AI security review complete          │
+# │ 🚦 Quality Gate   : {qg_status:<36}│
+# └─────────────────────────────────────────────────────────┘
 
-LLM ANALYSIS PREVIEW:
-{llm_summary}
+# LLM ANALYSIS PREVIEW:
+# {llm_summary}
 
-Full artifacts available in GitLab CI/CD pipeline.
-"""
+# Full artifacts available in GitLab CI/CD pipeline.
+# """
 
-print(report)
+# print(report)
 
-with open("final-security-report.txt", "w") as f:
-    f.write(report)
+# with open("final-security-report.txt", "w") as f:
+#     f.write(report)
 
-print("✅ Final report generated!")
-PYEOF
-    - python generate_report.py
-  artifacts:
-    name: "final-report-$CI_COMMIT_SHORT_SHA"
-    when: always
-    paths:
-      - final-security-report.txt
-    expire_in: 1 month
-  tags:
-    - docker
+# print("✅ Final report generated!")
+# PYEOF
+#     - python generate_report.py
+#   artifacts:
+#     name: "final-report-$CI_COMMIT_SHORT_SHA"
+#     when: always
+#     paths:
+#       - final-security-report.txt
+#     expire_in: 1 month
+#   tags:
+#     - docker
