@@ -15,7 +15,7 @@ variables:
 # ── STAGE 1: BUILD ─────────────────────────────────────────
 build:
   stage: build
-  image: docker:24
+  image: docker:26
   services:
     - name: docker:24-dind
       alias: docker
