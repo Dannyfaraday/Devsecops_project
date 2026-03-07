@@ -30,8 +30,8 @@ build:
     paths:
       - image.tar
     expire_in: 1 hour
-  tags:
-    - docker
+  # tags:
+  #   - docker
 
 # ── STAGE 2: TEST ──────────────────────────────────────────
 unit-tests:
@@ -80,8 +80,8 @@ sonarqube-sast:
     expire_in: 1 week
   dependencies:
     - unit-tests
-  tags:
-    - docker
+  # tags:
+  #   - docker
 
 # # ── STAGE 4: LLM SECURITY ANALYSIS ────────────────────────
 # llm-security-analysis:
