@@ -21,7 +21,7 @@ build:
       alias: docker
   script:
     - echo "🔨 Building Docker image..."
-    - docker build -t $DOCKER_IMAGE .
+    - docker build -t $DOCKER_IMAGE ./sample-app
     - docker save $DOCKER_IMAGE > image.tar
     - echo "✅ Build complete - Image size:"
     - du -sh image.tar
@@ -39,6 +39,7 @@ unit-tests:
   image: python:3.11-slim
   script:
     - echo "🧪 Running unit tests..."
+    - cd sample-app
     - pip install -r requirements.txt --quiet
     - pytest test_app.py -v
         --junitxml=test-report.xml
@@ -51,11 +52,11 @@ unit-tests:
     name: "test-results-$CI_COMMIT_SHORT_SHA"
     when: always
     paths:
-      - test-report.xml
-      - coverage.xml
-      - coverage-html/
+      - sample-app/test-report.xml
+      - sample-app/coverage.xml
+      - sample-app/coverage-html/
     reports:
-      junit: test-report.xml
+      junit: sample-app/test-report.xml
     expire_in: 1 week
 
 # ── STAGE 3: SAST SCAN (SonarQube) ────────────────────────
