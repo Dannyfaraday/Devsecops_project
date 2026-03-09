@@ -5,13 +5,13 @@ import subprocess
 import bcrypt
 
 app = Flask(__name__)
-app.config['SECRET_KEY'] = os.getenv("SECRET_KEY")
+app.config["SECRET_KEY"] = os.getenv("SECRET_KEY")
 
-@app.route('/')
+@app.route('/', methods=['GET'])
 def index():
     return "Hello from DevSecOps Lab!"
 
-@app.route('/user')
+@app.route('/user', methods=['GET'])
 def get_user():
     username = request.args.get('username','')
     conn = sqlite3.connect('users.db')
@@ -23,7 +23,7 @@ def get_user():
 
     return str(results)
 
-@app.route('/hash')
+@app.route('/hash', methods=['GET'])
 def hash_password():
     password = request.args.get('password','').encode()
     hashed = bcrypt.hashpw(password,bcrypt.gensalt())
