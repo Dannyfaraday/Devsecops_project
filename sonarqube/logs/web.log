@@ -69,3 +69,54 @@
 2026.03.10 08:57:54 INFO  web[][o.s.s.p.Platform] Web Server is operational
 2026.03.10 09:42:11 WARN  web[][c.z.h.pool.PoolBase] HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@2dce714b (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
 2026.03.10 13:01:07 WARN  web[][c.z.h.pool.PoolBase] HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@6e206720 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+2026.03.10 13:13:21 WARN  web[][c.z.h.pool.PoolBase] HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@62c6def8 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+2026.03.10 13:14:08 WARN  web[][o.s.s.m.MainCollector] Error while executing monitoring task in AzureMetricsTask: 
+org.apache.ibatis.exceptions.PersistenceException: 
+### Error querying database.  Cause: java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 38734ms (total=10, active=0, idle=10, waiting=0)
+### The error may exist in org.sonar.db.alm.setting.AlmSettingMapper
+### The error may involve org.sonar.db.alm.setting.AlmSettingMapper.selectByAlm
+### The error occurred while executing a query
+### Cause: java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 38734ms (total=10, active=0, idle=10, waiting=0)
+	at org.apache.ibatis.exceptions.ExceptionFactory.wrapException(ExceptionFactory.java:30)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:156)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:147)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:142)
+	at org.apache.ibatis.binding.MapperMethod.executeForMany(MapperMethod.java:147)
+	at org.apache.ibatis.binding.MapperMethod.execute(MapperMethod.java:80)
+	at org.apache.ibatis.binding.MapperProxy$PlainMethodInvoker.invoke(MapperProxy.java:141)
+	at org.apache.ibatis.binding.MapperProxy.invoke(MapperProxy.java:86)
+	at jdk.proxy2/jdk.proxy2.$Proxy135.selectByAlm(Unknown Source)
+	at org.sonar.db.alm.setting.AlmSettingDao.selectByAlm(AlmSettingDao.java:75)
+	at org.sonar.server.monitoring.devops.AzureMetricsTask.run(AzureMetricsTask.java:44)
+	at org.sonar.server.monitoring.MainCollector.lambda$start$0(MainCollector.java:54)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java:358)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 38734ms (total=10, active=0, idle=10, waiting=0)
+	at com.zaxxer.hikari.pool.HikariPool.createTimeoutException(HikariPool.java:714)
+	at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:184)
+	at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:142)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:99)
+	at org.sonar.db.profiling.NullConnectionInterceptor.getConnection(NullConnectionInterceptor.java:31)
+	at org.sonar.db.profiling.ProfiledDataSource.getConnection(ProfiledDataSource.java:112)
+	at org.apache.ibatis.transaction.jdbc.JdbcTransaction.openConnection(JdbcTransaction.java:145)
+	at org.apache.ibatis.transaction.jdbc.JdbcTransaction.getConnection(JdbcTransaction.java:67)
+	at org.apache.ibatis.executor.BaseExecutor.getConnection(BaseExecutor.java:348)
+	at org.apache.ibatis.executor.ReuseExecutor.prepareStatement(ReuseExecutor.java:91)
+	at org.apache.ibatis.executor.ReuseExecutor.doQuery(ReuseExecutor.java:61)
+	at org.apache.ibatis.executor.BaseExecutor.queryFromDatabase(BaseExecutor.java:336)
+	at org.apache.ibatis.executor.BaseExecutor.query(BaseExecutor.java:158)
+	at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:110)
+	at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:90)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:154)
+	... 16 common frames omitted
+Caused by: org.postgresql.util.PSQLException: This connection has been closed.
+	at org.postgresql.jdbc.PgConnection.checkClosed(PgConnection.java:1026)
+	at org.postgresql.jdbc.PgConnection.setNetworkTimeout(PgConnection.java:1771)
+	at com.zaxxer.hikari.pool.PoolBase.setNetworkTimeout(PoolBase.java:585)
+	at com.zaxxer.hikari.pool.PoolBase.isConnectionDead(PoolBase.java:177)
+	at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:166)
+	... 30 common frames omitted

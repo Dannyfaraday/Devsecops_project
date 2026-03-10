@@ -42,7 +42,7 @@ Code:
 response = client.chat.completions.create(
     model="anthropic/claude-3.5-sonnet",
     messages=[{"role": "user", "content": prompt}],
-    max_tokens=2000
+    max_tokens=1200
 )
 
 report = response.choices[0].message.content
