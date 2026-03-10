@@ -92,7 +92,8 @@ llm-security-analysis:
     - echo "🤖 Running LLM Security Analysis..."
     - pip install openai --quiet
 
-    - cat > llm_scan.py << 'PYEOF'
+    - |
+      cat > llm_scan.py << 'PYEOF'
 import os
 import json
 from datetime import datetime
@@ -103,72 +104,51 @@ client = OpenAI(
     base_url="https://openrouter.ai/api/v1"
 )
 
-# Read source files
-files_to_scan = ["app.py", "requirements.txt", "Dockerfile"]
+files_to_scan = ["app.py","requirements.txt","Dockerfile"]
 code_content = ""
 
 for f in files_to_scan:
     try:
-        with open(f, "r") as file:
+        with open(f,"r") as file:
             code_content += f"\n\n### FILE: {f} ###\n{file.read()}"
     except FileNotFoundError:
         pass
 
 prompt = f"""
 You are a senior application security engineer.
-Analyze the following code for security vulnerabilities.
+Analyze the following code for vulnerabilities.
 
-For each vulnerability provide:
-1. Vulnerability name & OWASP category
-2. Severity (CRITICAL/HIGH/MEDIUM/LOW)
-3. Affected file
-4. Explanation
-5. Remediation recommendation
-
-Also include:
-- Overall security risk score (0-10)
-- Summary
-- Top 3 priority fixes
-
-Code:
-{code_content}
-
-Format as a structured security report.
+Provide:
+- vulnerability name
+- severity
+- explanation
+- remediation
+- overall risk score
 """
 
 response = client.chat.completions.create(
     model="anthropic/claude-3.5-sonnet",
-    messages=[
-        {"role": "user", "content": prompt}
-    ],
+    messages=[{"role":"user","content":prompt}],
     max_tokens=2000
 )
 
 report = response.choices[0].message.content
 
-# Save report
-with open("llm-security-report.txt", "w") as f:
-    f.write("LLM Security Analysis Report\n")
-    f.write(f"Generated: {datetime.now()}\n")
-    f.write(f"Commit: {os.environ.get('CI_COMMIT_SHORT_SHA','N/A')}\n")
-    f.write("="*60 + "\n\n")
+with open("llm-security-report.txt","w") as f:
     f.write(report)
 
 summary = {
     "timestamp": datetime.now().isoformat(),
-    "commit": os.environ.get("CI_COMMIT_SHORT_SHA", "N/A"),
-    "branch": os.environ.get("CI_COMMIT_BRANCH", "N/A"),
     "report": report
 }
 
-with open("llm-security-summary.json", "w") as f:
-    json.dump(summary, f, indent=2)
+with open("llm-security-summary.json","w") as f:
+    json.dump(summary,f,indent=2)
 
-print("✅ LLM Analysis Complete")
 print(report)
 PYEOF
 
-    - python llm_scan.py
+    - python3 llm_scan.py
 
   artifacts:
     name: "llm-analysis-$CI_COMMIT_SHORT_SHA"
@@ -177,8 +157,8 @@ PYEOF
       - llm-security-report.txt
       - llm-security-summary.json
     expire_in: 1 week
-  tags:
-    - docker
+  # tags:
+  #   - docker
 
 # # ── STAGE 5: QUALITY GATE ─────────────────────────────────
 # quality-gate:
