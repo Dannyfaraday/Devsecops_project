@@ -13,5 +13,6 @@ def test_index(client):
     assert b'Hello' in response.data
 
 def test_hash(client):
-    response = client.get('/hash?password=test')
+    test_input = "example_password"
+    response = client.get('/hash', query_string={"password": test_input})
     assert response.status_code == 200
