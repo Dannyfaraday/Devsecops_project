@@ -84,94 +84,101 @@ sonarqube-sast:
   # tags:
   #   - docker
 
-# # ── STAGE 4: LLM SECURITY ANALYSIS ────────────────────────
-# llm-security-analysis:
-#   stage: llm-analysis
-#   image: python:3.11-slim
-#   script:
-#     - echo "🤖 Running LLM Security Analysis..."
-#     - pip install anthropic --quiet
+# ── STAGE 4: LLM SECURITY ANALYSIS ────────────────────────
+llm-security-analysis:
+  stage: llm-analysis
+  image: python:3.11-slim
+  script:
+    - echo "🤖 Running LLM Security Analysis..."
+    - pip install openai --quiet
 
-#     - cat > llm_scan.py << 'PYEOF'
-# import anthropic
-# import os
-# import json
-# from datetime import datetime
+    - cat > llm_scan.py << 'PYEOF'
+import os
+import json
+from datetime import datetime
+from openai import OpenAI
 
-# client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
+client = OpenAI(
+    api_key=os.environ["OPENROUTER_API_KEY"],
+    base_url="https://openrouter.ai/api/v1"
+)
 
-# # Read source files
-# files_to_scan = ["app.py", "requirements.txt", "Dockerfile"]
-# code_content = ""
-# for f in files_to_scan:
-#     try:
-#         with open(f, "r") as file:
-#             code_content += f"\n\n### FILE: {f} ###\n{file.read()}"
-#     except FileNotFoundError:
-#         pass
+# Read source files
+files_to_scan = ["app.py", "requirements.txt", "Dockerfile"]
+code_content = ""
 
-# prompt = f"""You are a senior application security engineer. 
-# Analyze the following code for security vulnerabilities.
+for f in files_to_scan:
+    try:
+        with open(f, "r") as file:
+            code_content += f"\n\n### FILE: {f} ###\n{file.read()}"
+    except FileNotFoundError:
+        pass
 
-# For each vulnerability found, provide:
-# 1. Vulnerability name & type (OWASP category)
-# 2. Severity: CRITICAL / HIGH / MEDIUM / LOW
-# 3. Affected file & line description
-# 4. Explanation of the risk
-# 5. Specific remediation recommendation
+prompt = f"""
+You are a senior application security engineer.
+Analyze the following code for security vulnerabilities.
 
-# Also provide:
-# - An overall security risk score (0-10)
-# - A summary of findings
-# - Top 3 priority fixes
+For each vulnerability provide:
+1. Vulnerability name & OWASP category
+2. Severity (CRITICAL/HIGH/MEDIUM/LOW)
+3. Affected file
+4. Explanation
+5. Remediation recommendation
 
-# Code to analyze:
-# {code_content}
+Also include:
+- Overall security risk score (0-10)
+- Summary
+- Top 3 priority fixes
 
-# Format your response as a structured security report."""
+Code:
+{code_content}
 
-# message = client.messages.create(
-#     model="claude-sonnet-4-20250514",
-#     max_tokens=2000,
-#     messages=[{"role": "user", "content": prompt}]
-# )
+Format as a structured security report.
+"""
 
-# report = message.content[0].text
+response = client.chat.completions.create(
+    model="anthropic/claude-3.5-sonnet",
+    messages=[
+        {"role": "user", "content": prompt}
+    ],
+    max_tokens=2000
+)
 
-# # Save as text report
-# with open("llm-security-report.txt", "w") as f:
-#     f.write(f"LLM Security Analysis Report\n")
-#     f.write(f"Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
-#     f.write(f"Commit: {os.environ.get('CI_COMMIT_SHORT_SHA', 'N/A')}\n")
-#     f.write(f"Branch: {os.environ.get('CI_COMMIT_BRANCH', 'N/A')}\n")
-#     f.write("="*60 + "\n\n")
-#     f.write(report)
+report = response.choices[0].message.content
 
-# # Save as JSON summary
-# summary = {
-#     "timestamp": datetime.now().isoformat(),
-#     "commit": os.environ.get("CI_COMMIT_SHORT_SHA", "N/A"),
-#     "branch": os.environ.get("CI_COMMIT_BRANCH", "N/A"),
-#     "report": report
-# }
-# with open("llm-security-summary.json", "w") as f:
-#     json.dump(summary, f, indent=2)
+# Save report
+with open("llm-security-report.txt", "w") as f:
+    f.write("LLM Security Analysis Report\n")
+    f.write(f"Generated: {datetime.now()}\n")
+    f.write(f"Commit: {os.environ.get('CI_COMMIT_SHORT_SHA','N/A')}\n")
+    f.write("="*60 + "\n\n")
+    f.write(report)
 
-# print("✅ LLM Analysis complete!")
-# print("\n" + "="*60)
-# print(report)
-# PYEOF
+summary = {
+    "timestamp": datetime.now().isoformat(),
+    "commit": os.environ.get("CI_COMMIT_SHORT_SHA", "N/A"),
+    "branch": os.environ.get("CI_COMMIT_BRANCH", "N/A"),
+    "report": report
+}
 
-#     - python llm_scan.py
-#   artifacts:
-#     name: "llm-analysis-$CI_COMMIT_SHORT_SHA"
-#     when: always
-#     paths:
-#       - llm-security-report.txt
-#       - llm-security-summary.json
-#     expire_in: 1 week
-#   tags:
-#     - docker
+with open("llm-security-summary.json", "w") as f:
+    json.dump(summary, f, indent=2)
+
+print("✅ LLM Analysis Complete")
+print(report)
+PYEOF
+
+    - python llm_scan.py
+
+  artifacts:
+    name: "llm-analysis-$CI_COMMIT_SHORT_SHA"
+    when: always
+    paths:
+      - llm-security-report.txt
+      - llm-security-summary.json
+    expire_in: 1 week
+  tags:
+    - docker
 
 # # ── STAGE 5: QUALITY GATE ─────────────────────────────────
 # quality-gate:
