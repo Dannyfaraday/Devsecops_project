@@ -101,62 +101,73 @@ llm-security-analysis:
       - llm-security-summary.json
     expire_in: 1 week
 
-# # ── STAGE 5: QUALITY GATE ─────────────────────────────────
-# quality-gate:
-#   stage: quality-gate
-#   image: python:3.11-slim
-#   script:
-#     - echo "🚦 Checking SonarQube Quality Gate..."
-#     - pip install requests --quiet
-#     - cat > check_gate.py << 'PYEOF'
-# import requests
-# import sys
-# import os
-# import json
+# ── STAGE 5: QUALITY GATE ─────────────────────────────────
+quality-gate:
+  stage: quality-gate
+  image: python:3.11-slim
+  script:
+    - echo "🚦 Checking SonarQube Quality Gate..."
+    - pip install requests --quiet
+    - |
+      cat > check_gate.py << 'PYEOF'
+      import requests
+      import sys
+      import os
+      import json
 
-# sonar_url = os.environ.get("SONAR_HOST_URL", "http://sonarqube:9000")
-# sonar_token = os.environ.get("SONAR_TOKEN", "")
-# project_key = "devops-security-lab"
+      # SonarQube environment
+      sonar_url = os.environ.get("SONAR_HOST_URL", "http://sonarqube:9000")
+      sonar_token = os.environ.get("SONAR_TOKEN", "")
+      project_key = "devops-security-lab"
 
-# response = requests.get(
-#     f"{sonar_url}/api/qualitygates/project_status",
-#     params={"projectKey": project_key},
-#     auth=(sonar_token, "")
-# )
+      # Fetch project quality gate status
+      try:
+          response = requests.get(
+              f"{sonar_url}/api/qualitygates/project_status",
+              params={"projectKey": project_key},
+              auth=(sonar_token, "")
+          )
+          response.raise_for_status()
+      except requests.exceptions.RequestException as e:
+          print(f"❌ Error connecting to SonarQube: {e}")
+          sys.exit(1)
 
-# data = response.json()
-# status = data.get("projectStatus", {}).get("status", "UNKNOWN")
+      data = response.json()
+      status = data.get("projectStatus", {}).get("status", "UNKNOWN")
 
-# print(f"\n{'='*50}")
-# print(f"Quality Gate Status: {status}")
+      print(f"\n{'='*50}")
+      print(f"Quality Gate Status: {status}")
 
-# conditions = data.get("projectStatus", {}).get("conditions", [])
-# for c in conditions:
-#     icon = "✅" if c["status"] == "OK" else "❌"
-#     print(f"{icon} {c['metricKey']}: {c.get('actualValue','N/A')} (threshold: {c.get('errorThreshold','N/A')})")
+      conditions = data.get("projectStatus", {}).get("conditions", [])
+      for c in conditions:
+          icon = "✅" if c["status"] == "OK" else "❌"
+          print(f"{icon} {c['metricKey']}: {c.get('actualValue','N/A')} (threshold: {c.get('errorThreshold','N/A')})")
 
-# with open("quality-gate-result.json", "w") as f:
-#     json.dump(data, f, indent=2)
+      # Save results as artifact
+      with open("quality-gate-result.json", "w") as f:
+          json.dump(data, f, indent=2)
 
-# print(f"{'='*50}\n")
+      print(f"{'='*50}\n")
 
-# if status == "ERROR":
-#     print("❌ Quality Gate FAILED")
-#     sys.exit(1)
-# else:
-#     print("✅ Quality Gate PASSED")
-# PYEOF
-#     - python check_gate.py
-#   artifacts:
-#     name: "quality-gate-$CI_COMMIT_SHORT_SHA"
-#     when: always
-#     paths:
-#       - quality-gate-result.json
-#     expire_in: 1 week
-#   dependencies:
-#     - sonarqube-sast
-#   tags:
-#     - docker
+      if status == "ERROR":
+          print("❌ Quality Gate FAILED")
+          sys.exit(1)
+      else:
+          print("✅ Quality Gate PASSED")
+      PYEOF
+    - python3 check_gate.py
+
+  artifacts:
+    name: "quality-gate-$CI_COMMIT_SHORT_SHA"
+    when: always
+    paths:
+      - quality-gate-result.json
+    expire_in: 1 week
+
+  dependencies:
+    - sonarqube-sast
+  tags:
+    - docker
 
 # # ── STAGE 6: FINAL REPORT ─────────────────────────────────
 # generate-report:
