@@ -235,12 +235,10 @@ import json
 import os
 from datetime import datetime
 
-# Pipeline info
 commit = os.environ.get("CI_COMMIT_SHORT_SHA", "N/A")
 branch = os.environ.get("CI_COMMIT_BRANCH", "main")
 pipeline_id = os.environ.get("CI_PIPELINE_ID", "N/A")
 
-# Quality Gate status
 qg_status = "N/A"
 try:
     with open("quality-gate-result.json") as f:
@@ -249,7 +247,6 @@ try:
 except FileNotFoundError:
     qg_status = "Artifact not found"
 
-# Deployment info
 deploy_url = "N/A"
 try:
     with open("deployment-info.json") as f:
@@ -258,7 +255,6 @@ try:
 except FileNotFoundError:
     deploy_url = "Not deployed"
 
-# LLM security summary (first 800 chars)
 llm_summary = "LLM report not available"
 try:
     with open("llm-security-report.txt") as f:
@@ -268,7 +264,6 @@ try:
 except FileNotFoundError:
     pass
 
-# Build final report
 report = f"""
 ╔══════════════════════════════════════════════════════════╗
 ║         DEVSECOPS PIPELINE - FINAL SECURITY REPORT       ║

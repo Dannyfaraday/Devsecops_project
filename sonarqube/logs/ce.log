@@ -595,3 +595,25 @@
 2026.03.11 08:21:12 INFO  ce[aa1333bc-2fa0-49e2-aa58-9511a0707301][o.s.c.t.s.ComputationStepExecutor] This step pushes telemetry data from the Sonar analyzers to Telemetry V2 server in case telemetry is enabled. | status=SUCCESS | time=54ms
 2026.03.11 08:21:12 INFO  ce[aa1333bc-2fa0-49e2-aa58-9511a0707301][o.s.c.t.p.a.p.PostProjectAnalysisTasksExecutor] Webhooks | globalWebhooks=0 | projectWebhooks=0 | status=SUCCESS | time=31ms
 2026.03.11 08:21:12 INFO  ce[aa1333bc-2fa0-49e2-aa58-9511a0707301][o.s.c.t.CeWorkerImpl] Executed task | project=devops-security-lab | type=REPORT | id=aa1333bc-2fa0-49e2-aa58-9511a0707301 | submitter=admin | status=SUCCESS | time=8044ms
+2026.03.11 09:36:58 INFO  ce[][o.s.p.ProcessEntryPoint] Starting Compute Engine
+2026.03.11 09:36:58 INFO  ce[][o.s.ce.app.CeServer] Compute Engine starting up...
+2026.03.11 09:37:05 INFO  ce[][o.s.d.DefaultDatabase] Create JDBC data source for jdbc:postgresql://sonar-db:5432/sonarqube
+2026.03.11 09:37:06 INFO  ce[][c.z.h.HikariDataSource] HikariPool-1 - Starting...
+2026.03.11 09:37:10 INFO  ce[][c.z.h.p.HikariPool] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@1392eb1f
+2026.03.11 09:37:10 INFO  ce[][c.z.h.HikariDataSource] HikariPool-1 - Start completed.
+2026.03.11 09:37:31 INFO  ce[][o.s.s.p.ServerFileSystemImpl] SonarQube home: /opt/sonarqube
+2026.03.11 09:37:34 INFO  ce[][o.s.c.c.CePluginRepository] Load plugins
+2026.03.11 09:38:10 INFO  ce[][o.s.c.c.ComputeEngineContainerImpl] Running Community edition
+2026.03.11 09:38:10 INFO  ce[][o.s.ce.app.CeServer] Compute Engine is started
+2026.03.11 09:48:00 WARN  ce[][c.z.h.p.HikariPool] HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=46s291ms632µs362ns).
+2026.03.11 10:09:03 WARN  ce[][c.z.h.p.HikariPool] HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=7m32s349ms533µs239ns).
+2026.03.11 10:31:02 INFO  ce[][o.s.p.ProcessEntryPoint] Starting Compute Engine
+2026.03.11 10:31:02 INFO  ce[][o.s.ce.app.CeServer] Compute Engine starting up...
+2026.03.11 10:31:05 INFO  ce[][o.s.d.DefaultDatabase] Create JDBC data source for jdbc:postgresql://sonar-db:5432/sonarqube
+2026.03.11 10:31:06 INFO  ce[][c.z.h.HikariDataSource] HikariPool-1 - Starting...
+2026.03.11 10:31:07 INFO  ce[][c.z.h.p.HikariPool] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@a585cde
+2026.03.11 10:31:07 INFO  ce[][c.z.h.HikariDataSource] HikariPool-1 - Start completed.
+2026.03.11 10:31:21 INFO  ce[][o.s.s.p.ServerFileSystemImpl] SonarQube home: /opt/sonarqube
+2026.03.11 10:31:22 INFO  ce[][o.s.c.c.CePluginRepository] Load plugins
+2026.03.11 10:31:33 INFO  ce[][o.s.c.c.ComputeEngineContainerImpl] Running Community edition
+2026.03.11 10:31:33 INFO  ce[][o.s.ce.app.CeServer] Compute Engine is started
