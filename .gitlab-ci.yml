@@ -73,7 +73,7 @@ sonarqube-sast:
     - sonar-scanner
         -Dsonar.projectKey=devops-security-lab
         -Dsonar.sources=.
-        -Dsonar.host.url=$SONAR_HOST_URL
+        -Dsonar.host.url=http://host.docker.internal:9000
         -Dsonar.token=$SONAR_TOKEN
         -Dsonar.python.coverage.reportPaths=coverage.xml
         -Dsonar.qualitygate.wait=false

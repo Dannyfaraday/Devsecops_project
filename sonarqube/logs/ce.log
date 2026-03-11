@@ -617,3 +617,4 @@
 2026.03.11 10:31:22 INFO  ce[][o.s.c.c.CePluginRepository] Load plugins
 2026.03.11 10:31:33 INFO  ce[][o.s.c.c.ComputeEngineContainerImpl] Running Community edition
 2026.03.11 10:31:33 INFO  ce[][o.s.ce.app.CeServer] Compute Engine is started
+2026.03.11 12:53:26 WARN  ce[][c.z.h.p.HikariPool] HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=53s722ms260µs418ns).
