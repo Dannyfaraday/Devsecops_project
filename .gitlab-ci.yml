@@ -4,11 +4,16 @@ stages:
   - sast-scan
   - llm-analysis
   - quality-gate
+  - deploy
   - report
 
 variables:
-  DOCKER_IMAGE: $CI_PROJECT_NAME:$CI_COMMIT_SHORT_SHA
+  DOCKER_IMAGE: devsecops-sample-app:$CI_COMMIT_SHORT_SHA
+  CONTAINER_NAME: devsecops-sample-container
+  APP_PORT: 8888
+
   SONAR_HOST_URL: "http://localhost:9000"
+
   DOCKER_DRIVER: overlay2
   DOCKER_TLS_CERTDIR: ""
 
@@ -166,6 +171,91 @@ quality-gate:
 
   dependencies:
     - sonarqube-sast
+
+# ── STAGE 6: DEPLOY ───────────────────────────────────────
+deploy:
+  stage: deploy
+  image: docker:26
+  services:
+    - name: docker:26-dind
+      alias: docker
+
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+
+  script:
+    - echo "🚀 Starting deployment..."
+
+    # Load built image artifact
+    - echo "📦 Loading Docker image..."
+    - docker load < image.tar
+
+    # Stop old container if it exists
+    - echo "🛑 Stopping previous container (if any)..."
+    - docker stop $CONTAINER_NAME || true
+    - docker rm $CONTAINER_NAME || true
+
+    # Run new container
+    - echo "🚀 Launching new container..."
+    - |
+      docker run -d \
+        --name $CONTAINER_NAME \
+        --restart unless-stopped \
+        -p $APP_PORT:5000 \
+        -e FLASK_ENV=production \
+        -e CI_COMMIT_SHA=$CI_COMMIT_SHA \
+        -e CI_PIPELINE_ID=$CI_PIPELINE_ID \
+        $DOCKER_IMAGE
+
+    # Wait for container startup
+    - echo "⏳ Waiting for container to start..."
+    - sleep 5
+
+    # Health check
+    - |
+      echo "🔍 Running container health check..."
+      STATUS=$(docker inspect --format='{{.State.Status}}' $CONTAINER_NAME)
+      if [ "$STATUS" != "running" ]; then
+        echo "❌ Container failed to start"
+        docker logs $CONTAINER_NAME
+        exit 1
+      fi
+
+    - echo "✅ Container is running!"
+
+    # Show container info
+    - echo "📦 Container Info:"
+    - docker ps
+
+    # Save deployment metadata
+    - |
+      cat > deployment-info.json << JSONEOF
+      {
+        "container_name": "$CONTAINER_NAME",
+        "image": "$DOCKER_IMAGE",
+        "commit": "$CI_COMMIT_SHORT_SHA",
+        "pipeline_id": "$CI_PIPELINE_ID",
+        "deployed_at": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
+        "port": "$APP_PORT",
+        "status": "running"
+      }
+      JSONEOF
+
+    - echo "🎉 Deployment completed successfully!"
+
+  artifacts:
+    name: "deployment-$CI_COMMIT_SHORT_SHA"
+    when: always
+    paths:
+      - deployment-info.json
+    expire_in: 1 month
+
+  dependencies:
+    - build
+
+  environment:
+    name: production
 
 # # ── STAGE 6: FINAL REPORT ─────────────────────────────────
 # generate-report:
