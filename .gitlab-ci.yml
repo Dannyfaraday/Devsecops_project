@@ -177,14 +177,6 @@ deploy:
   stage: deploy
   image: docker:26
 
-  services:
-    - name: docker:26-dind
-      alias: docker
-
-  variables:
-    DOCKER_HOST: tcp://docker:2375
-    DOCKER_TLS_CERTDIR: ""
-
   dependencies:
     - build
 
@@ -194,11 +186,11 @@ deploy:
     - echo "📦 Loading Docker image..."
     - docker load < image.tar
 
-    - echo "🛑 Stopping old container if it exists..."
+    - echo "🛑 Stopping old container (if exists)..."
     - docker stop $CONTAINER_NAME || true
     - docker rm $CONTAINER_NAME || true
 
-    - echo "🚀 Running new container..."
+    - echo "🚀 Starting new container..."
     - |
       docker run -d \
         --name $CONTAINER_NAME \
@@ -209,7 +201,7 @@ deploy:
     - echo "⏳ Waiting for container..."
     - sleep 5
 
-    - echo "🔍 Checking container status..."
+    - echo "🔍 Checking container..."
     - docker ps
 
     - |
@@ -220,9 +212,12 @@ deploy:
         "commit": "$CI_COMMIT_SHORT_SHA",
         "pipeline_id": "$CI_PIPELINE_ID",
         "deployed_at": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
-        "port": "$APP_PORT"
+        "port": "$APP_PORT",
+        "status": "running"
       }
       JSONEOF
+
+    - echo "🎉 Deployment successful"
 
   artifacts:
     paths:

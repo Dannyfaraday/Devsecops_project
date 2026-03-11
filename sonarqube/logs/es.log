@@ -146,3 +146,4 @@
 2026.03.11 06:12:48 WARN  es[][o.e.t.ThreadPool] timer thread slept for [6.5s/6575ms] on absolute clock which is above the warn threshold of [5000ms]
 2026.03.11 06:12:49 WARN  es[][o.e.m.j.JvmGcMonitorService] [gc][1106] overhead, spent [6.4s] collecting in the last [7.2s]
 2026.03.11 06:12:49 WARN  es[][o.e.t.ThreadPool] timer thread slept for [6.5s/6575018344ns] on relative clock which is above the warn threshold of [5000ms]
+2026.03.11 08:14:38 INFO  es[][o.e.m.j.JvmGcMonitorService] [gc][8233] overhead, spent [323ms] collecting in the last [1s]
