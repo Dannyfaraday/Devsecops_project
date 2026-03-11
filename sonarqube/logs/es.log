@@ -1,99 +1,148 @@
-2026.03.10 08:55:05 INFO  es[][o.e.b.Elasticsearch] version[8.19.8], pid[110], build[tar/e34ace04b64e9bfa3f9e785b08e6d81f8efe314b/2025-11-26T23:06:12.342148294Z], OS[Linux/6.17.0-14-generic/amd64], JVM[Eclipse Adoptium/OpenJDK 64-Bit Server VM/21.0.10/21.0.10+7-LTS]
-2026.03.10 08:55:05 INFO  es[][o.e.b.Elasticsearch] JVM home [/opt/java/openjdk], using bundled JDK [false]
-2026.03.10 08:55:05 INFO  es[][o.e.b.Elasticsearch] JVM arguments [-Des.networkaddress.cache.ttl=60, -Des.networkaddress.cache.negative.ttl=10, -XX:+AlwaysPreTouch, -Xss1m, -Djava.awt.headless=true, -Dfile.encoding=UTF-8, -Djna.nosys=true, -XX:-OmitStackTraceInFastThrow, -Dio.netty.noUnsafe=true, -Dio.netty.noKeySetOptimization=true, -Dio.netty.recycler.maxCapacityPerThread=0, -Dlog4j.shutdownHookEnabled=false, -Dlog4j2.disable.jmx=true, -Dlog4j2.formatMsgNoLookups=true, -Djava.locale.providers=SPI,COMPAT, -Dorg.apache.lucene.vectorization.upperJavaFeatureVersion=21, -Des.path.home=/opt/sonarqube/elasticsearch, -Des.distribution.type=tar, -Des.java.type=null, --enable-native-access=org.elasticsearch.nativeaccess,org.apache.lucene.core, --enable-native-access=ALL-UNNAMED, -XX:ReplayDataFile=logs/replay_pid%p.log, -Des.entitlements.enabled=true, -XX:+EnableDynamicAgentLoading, -Djdk.attach.allowAttachSelf=true, --patch-module=java.base=/opt/sonarqube/elasticsearch/lib/entitlement-bridge/elasticsearch-entitlement-bridge-8.19.8.jar, --add-exports=java.base/org.elasticsearch.entitlement.bridge=org.elasticsearch.entitlement,java.logging,java.net.http,java.naming,jdk.net, -XX:+UseG1GC, -Djava.io.tmpdir=/opt/sonarqube/temp, -XX:ErrorFile=/opt/sonarqube/logs/es_hs_err_pid%p.log, -Xlog:disable, -Des.networkaddress.cache.ttl=60, -Des.networkaddress.cache.negative.ttl=10, -XX:+AlwaysPreTouch, -Xss1m, -Djava.awt.headless=true, -Dfile.encoding=UTF-8, -Djna.nosys=true, -Djna.tmpdir=/opt/sonarqube/temp, -XX:-OmitStackTraceInFastThrow, -Dio.netty.noUnsafe=true, -Dio.netty.noKeySetOptimization=true, -Dio.netty.recycler.maxCapacityPerThread=0, -Dio.netty.allocator.numDirectArenas=0, -Dlog4j.shutdownHookEnabled=false, -Dlog4j2.disable.jmx=true, -Dlog4j2.formatMsgNoLookups=true, -Djava.locale.providers=COMPAT, -Des.enforce.bootstrap.checks=true, -Xmx512m, -Xms512m, -XX:MaxDirectMemorySize=268435456, -XX:G1HeapRegionSize=4m, -XX:InitiatingHeapOccupancyPercent=30, -XX:G1ReservePercent=15, --module-path=/opt/sonarqube/elasticsearch/lib, --add-modules=jdk.net, --add-modules=jdk.management.agent, --add-modules=ALL-MODULE-PATH, -Djdk.module.main=org.elasticsearch.server]
-2026.03.10 08:55:05 INFO  es[][o.e.b.Elasticsearch] Default Locale [en_US]
-2026.03.10 08:55:07 INFO  es[][o.e.n.j.JdkVectorLibrary] vec_caps=0
-2026.03.10 08:55:07 INFO  es[][o.e.n.NativeAccess] Using native vector library; to disable start with -Dorg.elasticsearch.nativeaccess.enableVectorLibrary=false
-2026.03.10 08:55:07 INFO  es[][o.e.n.NativeAccess] Using [jdk] native provider and native methods for [Linux]
-2026.03.10 08:55:08 WARN  es[][o.a.l.i.v.VectorizationProvider] Java vector incubator module is not readable. For optimal vector performance, pass --add-modules jdk.incubator.vector to enable Vector API.
-2026.03.10 08:55:08 INFO  es[][o.e.b.Elasticsearch] Bootstrapping Entitlements
-2026.03.10 08:55:26 INFO  es[][o.e.p.PluginsService] loaded module [x-pack-core]
-2026.03.10 08:55:26 INFO  es[][o.e.p.PluginsService] loaded module [x-pack-migrate]
-2026.03.10 08:55:26 INFO  es[][o.e.p.PluginsService] loaded module [rest-root]
-2026.03.10 08:55:26 INFO  es[][o.e.p.PluginsService] loaded module [reindex]
-2026.03.10 08:55:26 INFO  es[][o.e.p.PluginsService] loaded module [x-pack-redact]
-2026.03.10 08:55:26 INFO  es[][o.e.p.PluginsService] loaded module [streams]
-2026.03.10 08:55:26 INFO  es[][o.e.p.PluginsService] loaded module [x-pack-security]
-2026.03.10 08:55:26 INFO  es[][o.e.p.PluginsService] loaded module [x-pack-geoip-enterprise-downloader]
-2026.03.10 08:55:26 INFO  es[][o.e.p.PluginsService] loaded module [x-pack-esql-core]
-2026.03.10 08:55:26 INFO  es[][o.e.p.PluginsService] loaded module [lang-painless]
-2026.03.10 08:55:26 INFO  es[][o.e.p.PluginsService] loaded module [old-lucene-versions]
-2026.03.10 08:55:26 INFO  es[][o.e.p.PluginsService] loaded module [logsdb]
-2026.03.10 08:55:26 INFO  es[][o.e.p.PluginsService] loaded module [analysis-common]
-2026.03.10 08:55:26 INFO  es[][o.e.p.PluginsService] loaded module [x-pack-inference]
-2026.03.10 08:55:26 INFO  es[][o.e.p.PluginsService] loaded module [health-shards-availability]
-2026.03.10 08:55:26 INFO  es[][o.e.p.PluginsService] loaded module [transport-netty4]
-2026.03.10 08:55:26 INFO  es[][o.e.p.PluginsService] loaded module [aggregations]
-2026.03.10 08:55:26 INFO  es[][o.e.p.PluginsService] loaded module [ingest-common]
-2026.03.10 08:55:26 INFO  es[][o.e.p.PluginsService] loaded module [rank-vectors]
-2026.03.10 08:55:26 INFO  es[][o.e.p.PluginsService] loaded module [x-pack-apm-data]
-2026.03.10 08:55:26 INFO  es[][o.e.p.PluginsService] loaded module [parent-join]
-2026.03.10 08:55:26 INFO  es[][o.e.p.PluginsService] loaded module [counted-keyword]
-2026.03.10 08:55:26 INFO  es[][o.e.p.PluginsService] loaded module [x-pack-kql]
-2026.03.10 08:55:26 INFO  es[][o.e.p.PluginsService] loaded module [dot-prefix-validation]
-2026.03.10 08:55:26 INFO  es[][o.e.p.PluginsService] loaded module [x-pack-otel-data]
-2026.03.10 08:55:26 INFO  es[][o.e.p.PluginsService] loaded module [ingest-otel]
-2026.03.10 08:55:26 INFO  es[][o.e.p.PluginsService] loaded module [apm]
-2026.03.10 08:55:31 INFO  es[][o.e.e.NodeEnvironment] using [1] data paths, mounts [[/opt/sonarqube/data (/dev/sda2)]], net usable_space [23gb], net total_space [58.7gb], types [ext4]
-2026.03.10 08:55:31 INFO  es[][o.e.e.NodeEnvironment] heap size [512mb], compressed ordinary object pointers [true]
-2026.03.10 08:55:32 INFO  es[][o.e.n.Node] node name [sonarqube], node ID [d3RKPUvTQjqrAD8q0QCLXQ], cluster name [sonarqube], roles [data_frozen, ml, data_hot, transform, data_content, data_warm, master, remote_cluster_client, data, data_cold, ingest]
-2026.03.10 08:55:49 INFO  es[][o.e.f.FeatureService] Registered local node features [cluster.stats.source_modes, desired_node.version_deprecated, features_supported, file_settings, flattened.ignore_above_support, geoip.downloader.database.configuration, get_database_configuration_action.multi_node, health.extended_repository_indicator, knn_retriever_supported, license-trial-independent-version, logsdb_telemetry, logsdb_telemetry_stats, mapper.boolean_dimension, mapper.flattened.ignore_above_with_arrays_support, mapper.ignore_above_index_level_setting, mapper.index_sorting_on_nested, mapper.keyword_dimension_ignore_above, mapper.keyword_normalizer_synthetic_source, mapper.pass_through_priority, mapper.query_index_mode, mapper.range.null_values_off_by_one_fix, mapper.segment_level_fields_stats, mapper.source.synthetic_source_copy_to_fix, mapper.source.synthetic_source_copy_to_inside_objects_fix, mapper.source.synthetic_source_fallback, mapper.source.synthetic_source_stored_fields_advance_fix, mapper.source.synthetic_source_with_copy_to_and_doc_values_false, mapper.subobjects_auto, mapper.subobjects_auto_fixes, mapper.synthetic_source_keep, mapper.track_ignored_source, mapper.vectors.bbq, mapper.vectors.bit_vectors, mapper.vectors.int4_quantization, put_database_configuration_action.ipinfo, random_reranker_retriever_supported, repositories.supports_usage_stats, rest.capabilities_action, rest.local_only_capabilities, retrievers_supported, routing.boolean_routing_path, routing.multi_value_routing_path, script.hamming, script.term_stats, search.vectors.k_param_supported, security.migration_framework, security.queryable_built_in_roles, security.role_mapping_cleanup, security.roles_metadata_flattened, semantic_text.default_elser_2, semantic_text.search_inference_id, simulate.component.template.substitutions, simulate.ignored.fields, simulate.index.template.substitutions, simulate.mapping.addition, simulate.mapping.validation, simulate.mapping.validation.templates, simulate.support.non.template.mapping, standard_retriever_supported, stats.include_disk_thresholds, text_similarity_reranker_retriever_composition_supported, text_similarity_reranker_retriever_supported, tsdb.ts_routing_hash_doc_value_parse_byte_ref, unified_highlighter_matched_fields, usage.data_tiers.precalculate_stats]
-2026.03.10 08:55:50 INFO  es[][o.e.i.r.RecoverySettings] using rate limit [40mb] with [default=40mb, read=0b, write=0b, max=0b]
-2026.03.10 08:55:50 INFO  es[][o.e.c.m.DataStreamGlobalRetentionSettings] Updated global default retention to [null]
-2026.03.10 08:55:50 INFO  es[][o.e.c.m.DataStreamGlobalRetentionSettings] Updated global max retention to [null]
-2026.03.10 08:55:50 INFO  es[][o.e.c.m.DataStreamGlobalRetentionSettings] Updated failures default retention to [30d]
-2026.03.10 08:55:50 INFO  es[][o.e.c.m.DataStreamFailureStoreSettings] Updated data stream name patterns for enabling failure store to [[]]
-2026.03.10 08:55:51 ERROR es[][o.e.x.c.s.SSLService] unsupported ciphers [[TLS_RSA_WITH_AES_256_GCM_SHA384, TLS_RSA_WITH_AES_128_GCM_SHA256, TLS_RSA_WITH_AES_256_CBC_SHA256, TLS_RSA_WITH_AES_128_CBC_SHA256, TLS_RSA_WITH_AES_256_CBC_SHA, TLS_RSA_WITH_AES_128_CBC_SHA]] were requested but cannot be used in this JVM, however there are supported ciphers that will be used [[TLS_AES_256_GCM_SHA384, TLS_AES_128_GCM_SHA256, TLS_CHACHA20_POLY1305_SHA256, TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256, TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256, TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256, TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256, TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256, TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384, TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256, TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA, TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA, TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA]]. If you are trying to use ciphers with a key length greater than 128 bits on an Oracle JVM, you will need to install the unlimited strength JCE policy files.
-2026.03.10 08:55:51 INFO  es[][o.e.x.s.Security] Security is disabled
-2026.03.10 08:55:52 INFO  es[][o.e.x.a.APMPlugin] APM ingest plugin is enabled
-2026.03.10 08:55:53 INFO  es[][o.e.x.c.t.YamlTemplateRegistry] apm index template registry is enabled
-2026.03.10 08:55:53 INFO  es[][o.e.x.o.OTelPlugin] OTel ingest plugin is enabled
-2026.03.10 08:55:53 INFO  es[][o.e.x.c.t.YamlTemplateRegistry] OpenTelemetry index template registry is enabled
-2026.03.10 08:55:53 INFO  es[][o.e.t.a.APM] Sending apm metrics is disabled
-2026.03.10 08:55:53 INFO  es[][o.e.t.a.APM] Sending apm tracing is disabled
-2026.03.10 08:55:54 INFO  es[][o.e.t.n.NettyAllocator] creating NettyAllocator with the following configs: [name=unpooled, suggested_max_allocation_size=1mb, factors={es.unsafe.use_unpooled_allocator=null, g1gc_enabled=true, g1gc_region_size=4mb, heap_size=512mb}]
-2026.03.10 08:55:54 INFO  es[][o.e.d.DiscoveryModule] using discovery type [single-node] and seed hosts providers [settings]
-2026.03.10 08:55:58 INFO  es[][o.e.n.Node] initialized
-2026.03.10 08:55:58 INFO  es[][o.e.n.Node] starting ...
-2026.03.10 08:55:58 INFO  es[][o.e.t.TransportService] publish_address {127.0.0.1:39475}, bound_addresses {127.0.0.1:39475}
-2026.03.10 08:56:01 INFO  es[][o.e.b.BootstrapChecks] explicitly enforcing bootstrap checks
-2026.03.10 08:56:01 INFO  es[][o.e.c.c.ClusterBootstrapService] this node is locked into cluster UUID [JRM13YH2SpeRAWXxgXtsPw] and will not attempt further cluster bootstrapping
-2026.03.10 08:56:01 INFO  es[][o.e.c.s.MasterService] elected-as-master ([1] nodes joined in term 11)[_FINISH_ELECTION_, {sonarqube}{d3RKPUvTQjqrAD8q0QCLXQ}{I2EKsQ8dRTiQ85BGAMvxWA}{sonarqube}{127.0.0.1}{127.0.0.1:39475}{cdfhilmrstw}{8.19.8}{7000099-8536000} completing election], term: 11, version: 230, delta: master node changed {previous [], current [{sonarqube}{d3RKPUvTQjqrAD8q0QCLXQ}{I2EKsQ8dRTiQ85BGAMvxWA}{sonarqube}{127.0.0.1}{127.0.0.1:39475}{cdfhilmrstw}{8.19.8}{7000099-8536000}]}
-2026.03.10 08:56:02 INFO  es[][o.e.c.s.ClusterApplierService] master node changed {previous [], current [{sonarqube}{d3RKPUvTQjqrAD8q0QCLXQ}{I2EKsQ8dRTiQ85BGAMvxWA}{sonarqube}{127.0.0.1}{127.0.0.1:39475}{cdfhilmrstw}{8.19.8}{7000099-8536000}]}, term: 11, version: 230, reason: Publication{term=11, version=230}
-2026.03.10 08:56:02 INFO  es[][o.e.h.AbstractHttpServerTransport] publish_address {127.0.0.1:9001}, bound_addresses {127.0.0.1:9001}
-2026.03.10 08:56:02 INFO  es[][o.e.c.c.NodeJoinExecutor] node-join: [{sonarqube}{d3RKPUvTQjqrAD8q0QCLXQ}{I2EKsQ8dRTiQ85BGAMvxWA}{sonarqube}{127.0.0.1}{127.0.0.1:39475}{cdfhilmrstw}{8.19.8}{7000099-8536000}] with reason [completing election]
-2026.03.10 08:56:03 INFO  es[][o.e.n.Node] started {sonarqube}{d3RKPUvTQjqrAD8q0QCLXQ}{I2EKsQ8dRTiQ85BGAMvxWA}{sonarqube}{127.0.0.1}{127.0.0.1:39475}{cdfhilmrstw}{8.19.8}{7000099-8536000}{xpack.installed=true, rack_id=sonarqube}
-2026.03.10 08:56:03 WARN  es[][o.e.x.i.s.e.a.ElasticInferenceServiceAuthorizationHandler] Failed to revoke access to default inference endpoint IDs: [rainbow-sprinkles, rerank-v1, multilingual-embed-v1, elser-v2], error: org.elasticsearch.cluster.block.ClusterBlockException: blocked by: [SERVICE_UNAVAILABLE/1/state not recovered / initialized];
-2026.03.10 08:56:04 INFO  es[][o.e.l.ClusterStateLicenseService] license [852b6397-ac24-4ed7-954c-bce539772e75] mode [basic] - valid
-2026.03.10 08:56:04 INFO  es[][o.e.c.f.AbstractFileWatchingService] starting file watcher ...
-2026.03.10 08:56:04 INFO  es[][o.e.c.f.AbstractFileWatchingService] file settings service up and running [tid=54]
-2026.03.10 08:56:04 INFO  es[][o.e.r.s.FileSettingsService] setting file [/opt/sonarqube/data/es8/config/operator/settings.json] not found, initializing [file_settings] as empty
-2026.03.10 08:56:04 INFO  es[][o.e.g.GatewayService] recovered [6] indices into cluster_state
-2026.03.10 08:56:08 INFO  es[][o.e.h.n.s.HealthNodeTaskExecutor] Node [{sonarqube}{d3RKPUvTQjqrAD8q0QCLXQ}] is selected as the current health node.
-2026.03.10 08:56:21 INFO  es[][o.e.c.r.a.AllocationService] current.health="GREEN" message="Cluster health status changed from [RED] to [GREEN] (reason: [shards started [[metadatas][0]]])." previous.health="RED" reason="shards started [[metadatas][0]]"
-2026.03.10 09:42:27 WARN  es[][o.e.t.ThreadPool] timer thread slept for [7.3s/7309ms] on absolute clock which is above the warn threshold of [5000ms]
-2026.03.10 09:42:33 WARN  es[][o.e.t.ThreadPool] timer thread slept for [7.3s/7309160618ns] on relative clock which is above the warn threshold of [5000ms]
-2026.03.10 09:42:34 WARN  es[][o.e.t.ThreadPool] timer thread slept for [38.6s/38607ms] on absolute clock which is above the warn threshold of [5000ms]
-2026.03.10 09:42:34 WARN  es[][o.e.t.ThreadPool] timer thread slept for [38.6s/38607310235ns] on relative clock which is above the warn threshold of [5000ms]
-2026.03.10 09:56:07 WARN  es[][o.e.t.ThreadPool] timer thread slept for [7.3s/7333ms] on absolute clock which is above the warn threshold of [5000ms]
-2026.03.10 09:56:07 WARN  es[][o.e.t.ThreadPool] timer thread slept for [7.3s/7333341453ns] on relative clock which is above the warn threshold of [5000ms]
-2026.03.10 09:56:07 WARN  es[][o.e.m.j.JvmGcMonitorService] [gc][young][3451][12] duration [7.2s], collections [1]/[8.3s], total [7.2s]/[7.9s], memory [322.7mb]->[60.7mb]/[512mb], all_pools {[CodeHeap 'non-nmethods'] [2.3mb]->[2.3mb]/[5.5mb]}{[Metaspace] [107.5mb]->[107.5mb]/[0b]}{[CodeHeap 'profiled nmethods'] [21.8mb]->[21.8mb]/[117.2mb]}{[Compressed Class Space] [14.1mb]->[14.1mb]/[1gb]}{[young] [264mb]->[0b]/[0b]}{[old] [25.9mb]->[47mb]/[512mb]}{[survivor] [32.8mb]->[13.6mb]/[0b]}{[CodeHeap 'non-profiled nmethods'] [8.6mb]->[8.6mb]/[117.2mb]}
-2026.03.10 09:56:07 WARN  es[][o.e.m.j.JvmGcMonitorService] [gc][3451] overhead, spent [7.2s] collecting in the last [8.3s]
-2026.03.10 09:56:09 WARN  es[][o.e.m.j.JvmGcMonitorService] [gc][young][3452][13] duration [1.5s], collections [1]/[1.8s], total [1.5s]/[9.4s], memory [60.7mb]->[61mb]/[512mb], all_pools {[CodeHeap 'non-nmethods'] [2.3mb]->[2.3mb]/[5.5mb]}{[Metaspace] [107.5mb]->[107.5mb]/[0b]}{[CodeHeap 'profiled nmethods'] [21.8mb]->[21.8mb]/[117.2mb]}{[Compressed Class Space] [14.1mb]->[14.1mb]/[1gb]}{[young] [0b]->[0b]/[0b]}{[old] [47mb]->[58.4mb]/[512mb]}{[survivor] [13.6mb]->[2.5mb]/[0b]}{[CodeHeap 'non-profiled nmethods'] [8.6mb]->[8.6mb]/[117.2mb]}
-2026.03.10 09:56:09 WARN  es[][o.e.m.j.JvmGcMonitorService] [gc][3452] overhead, spent [1.5s] collecting in the last [1.8s]
-2026.03.10 10:46:51 WARN  es[][o.e.t.ThreadPool] execution of [ReschedulingRunnable{runnable=org.elasticsearch.monitor.jvm.JvmGcMonitorService$1@7ae6d1ae, interval=1s}] took [9549ms] which is above the warn threshold of [5000ms]
-2026.03.10 10:55:35 INFO  es[][o.e.m.j.JvmGcMonitorService] [gc][6846] overhead, spent [651ms] collecting in the last [1.4s]
-2026.03.10 11:01:41 INFO  es[][o.e.m.j.JvmGcMonitorService] [gc][7199] overhead, spent [296ms] collecting in the last [1s]
-2026.03.10 11:14:50 WARN  es[][o.e.t.ThreadPool] timer thread slept for [6s/6094ms] on absolute clock which is above the warn threshold of [5000ms]
-2026.03.10 11:14:51 WARN  es[][o.e.t.ThreadPool] timer thread slept for [6s/6094691918ns] on relative clock which is above the warn threshold of [5000ms]
-2026.03.10 11:14:52 WARN  es[][o.e.h.AbstractHttpServerTransport] handling request [null][POST][/issues/_search?routing=auth_93522819-2d9b-4583-8a89-ba999be949dd&typed_keys=true&max_concurrent_shard_requests=5&search_type=query_then_fetch&batched_reduce_size=512][Netty4HttpChannel{localAddress=/127.0.0.1:9001, remoteAddress=/127.0.0.1:50008}] took [7672ms] which is above the warn threshold of [5000ms]
-2026.03.10 11:31:58 WARN  es[][o.e.m.j.JvmGcMonitorService] [gc][8952] overhead, spent [576ms] collecting in the last [1s]
-2026.03.10 11:33:12 INFO  es[][o.e.m.j.JvmGcMonitorService] [gc][9023] overhead, spent [440ms] collecting in the last [1s]
-2026.03.10 11:34:28 INFO  es[][o.e.m.j.JvmGcMonitorService] [gc][9096] overhead, spent [388ms] collecting in the last [1s]
-2026.03.10 11:44:18 INFO  es[][o.e.m.j.JvmGcMonitorService] [gc][9658] overhead, spent [275ms] collecting in the last [1s]
-2026.03.10 13:00:30 WARN  es[][o.e.t.ThreadPool] execution of [ReschedulingRunnable{runnable=org.elasticsearch.monitor.jvm.JvmGcMonitorService$1@7ae6d1ae, interval=1s}] took [5114ms] which is above the warn threshold of [5000ms]
-2026.03.10 13:00:30 WARN  es[][o.e.m.f.FsHealthService] health check of [/opt/sonarqube/data/es8] took [6816ms] which is above the warn threshold of [5s]
-2026.03.10 13:00:43 WARN  es[][o.e.t.ThreadPool] execution of [ReschedulingRunnable{runnable=org.elasticsearch.monitor.jvm.JvmGcMonitorService$1@7ae6d1ae, interval=1s}] took [6009ms] which is above the warn threshold of [5000ms]
-2026.03.10 13:00:56 WARN  es[][o.e.t.ThreadPool] execution of [ReschedulingRunnable{runnable=org.elasticsearch.monitor.jvm.JvmGcMonitorService$1@7ae6d1ae, interval=1s}] took [9688ms] which is above the warn threshold of [5000ms]
-2026.03.10 13:01:10 WARN  es[][o.e.t.ThreadPool] timer thread slept for [9.1s/9133ms] on absolute clock which is above the warn threshold of [5000ms]
-2026.03.10 13:01:10 WARN  es[][o.e.t.ThreadPool] timer thread slept for [9.1s/9133167737ns] on relative clock which is above the warn threshold of [5000ms]
+2026.03.11 05:33:59 INFO  es[][o.e.b.Elasticsearch] version[8.19.8], pid[112], build[tar/e34ace04b64e9bfa3f9e785b08e6d81f8efe314b/2025-11-26T23:06:12.342148294Z], OS[Linux/6.17.0-14-generic/amd64], JVM[Eclipse Adoptium/OpenJDK 64-Bit Server VM/21.0.10/21.0.10+7-LTS]
+2026.03.11 05:33:59 INFO  es[][o.e.b.Elasticsearch] JVM home [/opt/java/openjdk], using bundled JDK [false]
+2026.03.11 05:33:59 INFO  es[][o.e.b.Elasticsearch] JVM arguments [-Des.networkaddress.cache.ttl=60, -Des.networkaddress.cache.negative.ttl=10, -XX:+AlwaysPreTouch, -Xss1m, -Djava.awt.headless=true, -Dfile.encoding=UTF-8, -Djna.nosys=true, -XX:-OmitStackTraceInFastThrow, -Dio.netty.noUnsafe=true, -Dio.netty.noKeySetOptimization=true, -Dio.netty.recycler.maxCapacityPerThread=0, -Dlog4j.shutdownHookEnabled=false, -Dlog4j2.disable.jmx=true, -Dlog4j2.formatMsgNoLookups=true, -Djava.locale.providers=SPI,COMPAT, -Dorg.apache.lucene.vectorization.upperJavaFeatureVersion=21, -Des.path.home=/opt/sonarqube/elasticsearch, -Des.distribution.type=tar, -Des.java.type=null, --enable-native-access=org.elasticsearch.nativeaccess,org.apache.lucene.core, --enable-native-access=ALL-UNNAMED, -XX:ReplayDataFile=logs/replay_pid%p.log, -Des.entitlements.enabled=true, -XX:+EnableDynamicAgentLoading, -Djdk.attach.allowAttachSelf=true, --patch-module=java.base=/opt/sonarqube/elasticsearch/lib/entitlement-bridge/elasticsearch-entitlement-bridge-8.19.8.jar, --add-exports=java.base/org.elasticsearch.entitlement.bridge=org.elasticsearch.entitlement,java.logging,java.net.http,java.naming,jdk.net, -XX:+UseG1GC, -Djava.io.tmpdir=/opt/sonarqube/temp, -XX:ErrorFile=/opt/sonarqube/logs/es_hs_err_pid%p.log, -Xlog:disable, -Des.networkaddress.cache.ttl=60, -Des.networkaddress.cache.negative.ttl=10, -XX:+AlwaysPreTouch, -Xss1m, -Djava.awt.headless=true, -Dfile.encoding=UTF-8, -Djna.nosys=true, -Djna.tmpdir=/opt/sonarqube/temp, -XX:-OmitStackTraceInFastThrow, -Dio.netty.noUnsafe=true, -Dio.netty.noKeySetOptimization=true, -Dio.netty.recycler.maxCapacityPerThread=0, -Dio.netty.allocator.numDirectArenas=0, -Dlog4j.shutdownHookEnabled=false, -Dlog4j2.disable.jmx=true, -Dlog4j2.formatMsgNoLookups=true, -Djava.locale.providers=COMPAT, -Des.enforce.bootstrap.checks=true, -Xmx512m, -Xms512m, -XX:MaxDirectMemorySize=268435456, -XX:G1HeapRegionSize=4m, -XX:InitiatingHeapOccupancyPercent=30, -XX:G1ReservePercent=15, --module-path=/opt/sonarqube/elasticsearch/lib, --add-modules=jdk.net, --add-modules=jdk.management.agent, --add-modules=ALL-MODULE-PATH, -Djdk.module.main=org.elasticsearch.server]
+2026.03.11 05:33:59 INFO  es[][o.e.b.Elasticsearch] Default Locale [en_US]
+2026.03.11 05:33:59 INFO  es[][o.e.n.j.JdkVectorLibrary] vec_caps=0
+2026.03.11 05:33:59 INFO  es[][o.e.n.NativeAccess] Using native vector library; to disable start with -Dorg.elasticsearch.nativeaccess.enableVectorLibrary=false
+2026.03.11 05:33:59 INFO  es[][o.e.n.NativeAccess] Using [jdk] native provider and native methods for [Linux]
+2026.03.11 05:34:00 WARN  es[][o.a.l.i.v.VectorizationProvider] Java vector incubator module is not readable. For optimal vector performance, pass --add-modules jdk.incubator.vector to enable Vector API.
+2026.03.11 05:34:00 INFO  es[][o.e.b.Elasticsearch] Bootstrapping Entitlements
+2026.03.11 05:34:07 INFO  es[][o.e.p.PluginsService] loaded module [x-pack-core]
+2026.03.11 05:34:07 INFO  es[][o.e.p.PluginsService] loaded module [x-pack-migrate]
+2026.03.11 05:34:07 INFO  es[][o.e.p.PluginsService] loaded module [rest-root]
+2026.03.11 05:34:07 INFO  es[][o.e.p.PluginsService] loaded module [reindex]
+2026.03.11 05:34:07 INFO  es[][o.e.p.PluginsService] loaded module [x-pack-redact]
+2026.03.11 05:34:07 INFO  es[][o.e.p.PluginsService] loaded module [streams]
+2026.03.11 05:34:07 INFO  es[][o.e.p.PluginsService] loaded module [x-pack-security]
+2026.03.11 05:34:07 INFO  es[][o.e.p.PluginsService] loaded module [x-pack-geoip-enterprise-downloader]
+2026.03.11 05:34:07 INFO  es[][o.e.p.PluginsService] loaded module [x-pack-esql-core]
+2026.03.11 05:34:07 INFO  es[][o.e.p.PluginsService] loaded module [lang-painless]
+2026.03.11 05:34:07 INFO  es[][o.e.p.PluginsService] loaded module [old-lucene-versions]
+2026.03.11 05:34:07 INFO  es[][o.e.p.PluginsService] loaded module [logsdb]
+2026.03.11 05:34:07 INFO  es[][o.e.p.PluginsService] loaded module [analysis-common]
+2026.03.11 05:34:07 INFO  es[][o.e.p.PluginsService] loaded module [x-pack-inference]
+2026.03.11 05:34:07 INFO  es[][o.e.p.PluginsService] loaded module [health-shards-availability]
+2026.03.11 05:34:07 INFO  es[][o.e.p.PluginsService] loaded module [transport-netty4]
+2026.03.11 05:34:07 INFO  es[][o.e.p.PluginsService] loaded module [aggregations]
+2026.03.11 05:34:07 INFO  es[][o.e.p.PluginsService] loaded module [ingest-common]
+2026.03.11 05:34:07 INFO  es[][o.e.p.PluginsService] loaded module [rank-vectors]
+2026.03.11 05:34:07 INFO  es[][o.e.p.PluginsService] loaded module [x-pack-apm-data]
+2026.03.11 05:34:07 INFO  es[][o.e.p.PluginsService] loaded module [parent-join]
+2026.03.11 05:34:07 INFO  es[][o.e.p.PluginsService] loaded module [counted-keyword]
+2026.03.11 05:34:07 INFO  es[][o.e.p.PluginsService] loaded module [x-pack-kql]
+2026.03.11 05:34:07 INFO  es[][o.e.p.PluginsService] loaded module [dot-prefix-validation]
+2026.03.11 05:34:07 INFO  es[][o.e.p.PluginsService] loaded module [x-pack-otel-data]
+2026.03.11 05:34:07 INFO  es[][o.e.p.PluginsService] loaded module [ingest-otel]
+2026.03.11 05:34:07 INFO  es[][o.e.p.PluginsService] loaded module [apm]
+2026.03.11 05:34:10 INFO  es[][o.e.e.NodeEnvironment] using [1] data paths, mounts [[/opt/sonarqube/data (/dev/sda2)]], net usable_space [23.5gb], net total_space [58.7gb], types [ext4]
+2026.03.11 05:34:10 INFO  es[][o.e.e.NodeEnvironment] heap size [512mb], compressed ordinary object pointers [true]
+2026.03.11 05:34:11 INFO  es[][o.e.n.Node] node name [sonarqube], node ID [d3RKPUvTQjqrAD8q0QCLXQ], cluster name [sonarqube], roles [master, remote_cluster_client, data, data_cold, ingest, data_frozen, ml, data_hot, transform, data_content, data_warm]
+2026.03.11 05:34:16 INFO  es[][o.e.f.FeatureService] Registered local node features [cluster.stats.source_modes, desired_node.version_deprecated, features_supported, file_settings, flattened.ignore_above_support, geoip.downloader.database.configuration, get_database_configuration_action.multi_node, health.extended_repository_indicator, knn_retriever_supported, license-trial-independent-version, logsdb_telemetry, logsdb_telemetry_stats, mapper.boolean_dimension, mapper.flattened.ignore_above_with_arrays_support, mapper.ignore_above_index_level_setting, mapper.index_sorting_on_nested, mapper.keyword_dimension_ignore_above, mapper.keyword_normalizer_synthetic_source, mapper.pass_through_priority, mapper.query_index_mode, mapper.range.null_values_off_by_one_fix, mapper.segment_level_fields_stats, mapper.source.synthetic_source_copy_to_fix, mapper.source.synthetic_source_copy_to_inside_objects_fix, mapper.source.synthetic_source_fallback, mapper.source.synthetic_source_stored_fields_advance_fix, mapper.source.synthetic_source_with_copy_to_and_doc_values_false, mapper.subobjects_auto, mapper.subobjects_auto_fixes, mapper.synthetic_source_keep, mapper.track_ignored_source, mapper.vectors.bbq, mapper.vectors.bit_vectors, mapper.vectors.int4_quantization, put_database_configuration_action.ipinfo, random_reranker_retriever_supported, repositories.supports_usage_stats, rest.capabilities_action, rest.local_only_capabilities, retrievers_supported, routing.boolean_routing_path, routing.multi_value_routing_path, script.hamming, script.term_stats, search.vectors.k_param_supported, security.migration_framework, security.queryable_built_in_roles, security.role_mapping_cleanup, security.roles_metadata_flattened, semantic_text.default_elser_2, semantic_text.search_inference_id, simulate.component.template.substitutions, simulate.ignored.fields, simulate.index.template.substitutions, simulate.mapping.addition, simulate.mapping.validation, simulate.mapping.validation.templates, simulate.support.non.template.mapping, standard_retriever_supported, stats.include_disk_thresholds, text_similarity_reranker_retriever_composition_supported, text_similarity_reranker_retriever_supported, tsdb.ts_routing_hash_doc_value_parse_byte_ref, unified_highlighter_matched_fields, usage.data_tiers.precalculate_stats]
+2026.03.11 05:34:17 INFO  es[][o.e.i.r.RecoverySettings] using rate limit [40mb] with [default=40mb, read=0b, write=0b, max=0b]
+2026.03.11 05:34:17 INFO  es[][o.e.c.m.DataStreamGlobalRetentionSettings] Updated global default retention to [null]
+2026.03.11 05:34:17 INFO  es[][o.e.c.m.DataStreamGlobalRetentionSettings] Updated global max retention to [null]
+2026.03.11 05:34:17 INFO  es[][o.e.c.m.DataStreamGlobalRetentionSettings] Updated failures default retention to [30d]
+2026.03.11 05:34:17 INFO  es[][o.e.c.m.DataStreamFailureStoreSettings] Updated data stream name patterns for enabling failure store to [[]]
+2026.03.11 05:34:18 ERROR es[][o.e.x.c.s.SSLService] unsupported ciphers [[TLS_RSA_WITH_AES_256_GCM_SHA384, TLS_RSA_WITH_AES_128_GCM_SHA256, TLS_RSA_WITH_AES_256_CBC_SHA256, TLS_RSA_WITH_AES_128_CBC_SHA256, TLS_RSA_WITH_AES_256_CBC_SHA, TLS_RSA_WITH_AES_128_CBC_SHA]] were requested but cannot be used in this JVM, however there are supported ciphers that will be used [[TLS_AES_256_GCM_SHA384, TLS_AES_128_GCM_SHA256, TLS_CHACHA20_POLY1305_SHA256, TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256, TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256, TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256, TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256, TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256, TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384, TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256, TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA, TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA, TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA]]. If you are trying to use ciphers with a key length greater than 128 bits on an Oracle JVM, you will need to install the unlimited strength JCE policy files.
+2026.03.11 05:34:18 INFO  es[][o.e.x.s.Security] Security is disabled
+2026.03.11 05:34:18 INFO  es[][o.e.x.a.APMPlugin] APM ingest plugin is enabled
+2026.03.11 05:34:19 INFO  es[][o.e.x.c.t.YamlTemplateRegistry] apm index template registry is enabled
+2026.03.11 05:34:19 INFO  es[][o.e.x.o.OTelPlugin] OTel ingest plugin is enabled
+2026.03.11 05:34:19 INFO  es[][o.e.x.c.t.YamlTemplateRegistry] OpenTelemetry index template registry is enabled
+2026.03.11 05:34:19 INFO  es[][o.e.t.a.APM] Sending apm metrics is disabled
+2026.03.11 05:34:19 INFO  es[][o.e.t.a.APM] Sending apm tracing is disabled
+2026.03.11 05:34:20 INFO  es[][o.e.t.n.NettyAllocator] creating NettyAllocator with the following configs: [name=unpooled, suggested_max_allocation_size=1mb, factors={es.unsafe.use_unpooled_allocator=null, g1gc_enabled=true, g1gc_region_size=4mb, heap_size=512mb}]
+2026.03.11 05:34:20 INFO  es[][o.e.d.DiscoveryModule] using discovery type [single-node] and seed hosts providers [settings]
+2026.03.11 05:34:23 INFO  es[][o.e.n.Node] initialized
+2026.03.11 05:34:23 INFO  es[][o.e.n.Node] starting ...
+2026.03.11 05:34:23 INFO  es[][o.e.t.TransportService] publish_address {127.0.0.1:34713}, bound_addresses {127.0.0.1:34713}
+2026.03.11 05:34:24 INFO  es[][o.e.b.BootstrapChecks] explicitly enforcing bootstrap checks
+2026.03.11 05:34:24 INFO  es[][o.e.c.c.ClusterBootstrapService] this node is locked into cluster UUID [JRM13YH2SpeRAWXxgXtsPw] and will not attempt further cluster bootstrapping
+2026.03.11 05:34:24 INFO  es[][o.e.c.s.MasterService] elected-as-master ([1] nodes joined in term 12)[_FINISH_ELECTION_, {sonarqube}{d3RKPUvTQjqrAD8q0QCLXQ}{Bq-cK0i2TLKuMCCAx2WmWA}{sonarqube}{127.0.0.1}{127.0.0.1:34713}{cdfhilmrstw}{8.19.8}{7000099-8536000} completing election], term: 12, version: 255, delta: master node changed {previous [], current [{sonarqube}{d3RKPUvTQjqrAD8q0QCLXQ}{Bq-cK0i2TLKuMCCAx2WmWA}{sonarqube}{127.0.0.1}{127.0.0.1:34713}{cdfhilmrstw}{8.19.8}{7000099-8536000}]}
+2026.03.11 05:34:24 INFO  es[][o.e.c.s.ClusterApplierService] master node changed {previous [], current [{sonarqube}{d3RKPUvTQjqrAD8q0QCLXQ}{Bq-cK0i2TLKuMCCAx2WmWA}{sonarqube}{127.0.0.1}{127.0.0.1:34713}{cdfhilmrstw}{8.19.8}{7000099-8536000}]}, term: 12, version: 255, reason: Publication{term=12, version=255}
+2026.03.11 05:34:24 INFO  es[][o.e.c.c.NodeJoinExecutor] node-join: [{sonarqube}{d3RKPUvTQjqrAD8q0QCLXQ}{Bq-cK0i2TLKuMCCAx2WmWA}{sonarqube}{127.0.0.1}{127.0.0.1:34713}{cdfhilmrstw}{8.19.8}{7000099-8536000}] with reason [completing election]
+2026.03.11 05:34:24 INFO  es[][o.e.h.AbstractHttpServerTransport] publish_address {127.0.0.1:9001}, bound_addresses {127.0.0.1:9001}
+2026.03.11 05:34:24 INFO  es[][o.e.n.Node] started {sonarqube}{d3RKPUvTQjqrAD8q0QCLXQ}{Bq-cK0i2TLKuMCCAx2WmWA}{sonarqube}{127.0.0.1}{127.0.0.1:34713}{cdfhilmrstw}{8.19.8}{7000099-8536000}{rack_id=sonarqube, xpack.installed=true}
+2026.03.11 05:34:25 INFO  es[][o.e.l.ClusterStateLicenseService] license [852b6397-ac24-4ed7-954c-bce539772e75] mode [basic] - valid
+2026.03.11 05:34:25 INFO  es[][o.e.c.f.AbstractFileWatchingService] starting file watcher ...
+2026.03.11 05:34:25 INFO  es[][o.e.c.f.AbstractFileWatchingService] file settings service up and running [tid=55]
+2026.03.11 05:34:25 INFO  es[][o.e.r.s.FileSettingsService] setting file [/opt/sonarqube/data/es8/config/operator/settings.json] not found, initializing [file_settings] as empty
+2026.03.11 05:34:25 INFO  es[][o.e.g.GatewayService] recovered [6] indices into cluster_state
+2026.03.11 05:34:26 INFO  es[][o.e.h.n.s.HealthNodeTaskExecutor] Node [{sonarqube}{d3RKPUvTQjqrAD8q0QCLXQ}] is selected as the current health node.
+2026.03.11 05:34:29 INFO  es[][o.e.c.r.a.AllocationService] current.health="GREEN" message="Cluster health status changed from [RED] to [GREEN] (reason: [shards started [[metadatas][0]]])." previous.health="RED" reason="shards started [[metadatas][0]]"
+2026.03.11 05:53:26 INFO  es[][o.e.b.Elasticsearch] version[8.19.8], pid[107], build[tar/e34ace04b64e9bfa3f9e785b08e6d81f8efe314b/2025-11-26T23:06:12.342148294Z], OS[Linux/6.17.0-14-generic/amd64], JVM[Eclipse Adoptium/OpenJDK 64-Bit Server VM/21.0.10/21.0.10+7-LTS]
+2026.03.11 05:53:26 INFO  es[][o.e.b.Elasticsearch] JVM home [/opt/java/openjdk], using bundled JDK [false]
+2026.03.11 05:53:26 INFO  es[][o.e.b.Elasticsearch] JVM arguments [-Des.networkaddress.cache.ttl=60, -Des.networkaddress.cache.negative.ttl=10, -XX:+AlwaysPreTouch, -Xss1m, -Djava.awt.headless=true, -Dfile.encoding=UTF-8, -Djna.nosys=true, -XX:-OmitStackTraceInFastThrow, -Dio.netty.noUnsafe=true, -Dio.netty.noKeySetOptimization=true, -Dio.netty.recycler.maxCapacityPerThread=0, -Dlog4j.shutdownHookEnabled=false, -Dlog4j2.disable.jmx=true, -Dlog4j2.formatMsgNoLookups=true, -Djava.locale.providers=SPI,COMPAT, -Dorg.apache.lucene.vectorization.upperJavaFeatureVersion=21, -Des.path.home=/opt/sonarqube/elasticsearch, -Des.distribution.type=tar, -Des.java.type=null, --enable-native-access=org.elasticsearch.nativeaccess,org.apache.lucene.core, --enable-native-access=ALL-UNNAMED, -XX:ReplayDataFile=logs/replay_pid%p.log, -Des.entitlements.enabled=true, -XX:+EnableDynamicAgentLoading, -Djdk.attach.allowAttachSelf=true, --patch-module=java.base=/opt/sonarqube/elasticsearch/lib/entitlement-bridge/elasticsearch-entitlement-bridge-8.19.8.jar, --add-exports=java.base/org.elasticsearch.entitlement.bridge=org.elasticsearch.entitlement,java.logging,java.net.http,java.naming,jdk.net, -XX:+UseG1GC, -Djava.io.tmpdir=/opt/sonarqube/temp, -XX:ErrorFile=/opt/sonarqube/logs/es_hs_err_pid%p.log, -Xlog:disable, -Des.networkaddress.cache.ttl=60, -Des.networkaddress.cache.negative.ttl=10, -XX:+AlwaysPreTouch, -Xss1m, -Djava.awt.headless=true, -Dfile.encoding=UTF-8, -Djna.nosys=true, -Djna.tmpdir=/opt/sonarqube/temp, -XX:-OmitStackTraceInFastThrow, -Dio.netty.noUnsafe=true, -Dio.netty.noKeySetOptimization=true, -Dio.netty.recycler.maxCapacityPerThread=0, -Dio.netty.allocator.numDirectArenas=0, -Dlog4j.shutdownHookEnabled=false, -Dlog4j2.disable.jmx=true, -Dlog4j2.formatMsgNoLookups=true, -Djava.locale.providers=COMPAT, -Des.enforce.bootstrap.checks=true, -Xmx512m, -Xms512m, -XX:MaxDirectMemorySize=268435456, -XX:G1HeapRegionSize=4m, -XX:InitiatingHeapOccupancyPercent=30, -XX:G1ReservePercent=15, --module-path=/opt/sonarqube/elasticsearch/lib, --add-modules=jdk.net, --add-modules=jdk.management.agent, --add-modules=ALL-MODULE-PATH, -Djdk.module.main=org.elasticsearch.server]
+2026.03.11 05:53:26 INFO  es[][o.e.b.Elasticsearch] Default Locale [en_US]
+2026.03.11 05:53:26 INFO  es[][o.e.n.j.JdkVectorLibrary] vec_caps=0
+2026.03.11 05:53:26 INFO  es[][o.e.n.NativeAccess] Using native vector library; to disable start with -Dorg.elasticsearch.nativeaccess.enableVectorLibrary=false
+2026.03.11 05:53:26 INFO  es[][o.e.n.NativeAccess] Using [jdk] native provider and native methods for [Linux]
+2026.03.11 05:53:27 WARN  es[][o.a.l.i.v.VectorizationProvider] Java vector incubator module is not readable. For optimal vector performance, pass --add-modules jdk.incubator.vector to enable Vector API.
+2026.03.11 05:53:27 INFO  es[][o.e.b.Elasticsearch] Bootstrapping Entitlements
+2026.03.11 05:53:33 INFO  es[][o.e.p.PluginsService] loaded module [x-pack-core]
+2026.03.11 05:53:33 INFO  es[][o.e.p.PluginsService] loaded module [x-pack-migrate]
+2026.03.11 05:53:33 INFO  es[][o.e.p.PluginsService] loaded module [rest-root]
+2026.03.11 05:53:33 INFO  es[][o.e.p.PluginsService] loaded module [reindex]
+2026.03.11 05:53:33 INFO  es[][o.e.p.PluginsService] loaded module [x-pack-redact]
+2026.03.11 05:53:33 INFO  es[][o.e.p.PluginsService] loaded module [streams]
+2026.03.11 05:53:33 INFO  es[][o.e.p.PluginsService] loaded module [x-pack-security]
+2026.03.11 05:53:33 INFO  es[][o.e.p.PluginsService] loaded module [x-pack-geoip-enterprise-downloader]
+2026.03.11 05:53:33 INFO  es[][o.e.p.PluginsService] loaded module [x-pack-esql-core]
+2026.03.11 05:53:33 INFO  es[][o.e.p.PluginsService] loaded module [lang-painless]
+2026.03.11 05:53:33 INFO  es[][o.e.p.PluginsService] loaded module [old-lucene-versions]
+2026.03.11 05:53:33 INFO  es[][o.e.p.PluginsService] loaded module [logsdb]
+2026.03.11 05:53:33 INFO  es[][o.e.p.PluginsService] loaded module [analysis-common]
+2026.03.11 05:53:33 INFO  es[][o.e.p.PluginsService] loaded module [x-pack-inference]
+2026.03.11 05:53:33 INFO  es[][o.e.p.PluginsService] loaded module [health-shards-availability]
+2026.03.11 05:53:33 INFO  es[][o.e.p.PluginsService] loaded module [transport-netty4]
+2026.03.11 05:53:33 INFO  es[][o.e.p.PluginsService] loaded module [aggregations]
+2026.03.11 05:53:33 INFO  es[][o.e.p.PluginsService] loaded module [ingest-common]
+2026.03.11 05:53:33 INFO  es[][o.e.p.PluginsService] loaded module [rank-vectors]
+2026.03.11 05:53:33 INFO  es[][o.e.p.PluginsService] loaded module [x-pack-apm-data]
+2026.03.11 05:53:33 INFO  es[][o.e.p.PluginsService] loaded module [parent-join]
+2026.03.11 05:53:33 INFO  es[][o.e.p.PluginsService] loaded module [counted-keyword]
+2026.03.11 05:53:33 INFO  es[][o.e.p.PluginsService] loaded module [x-pack-kql]
+2026.03.11 05:53:33 INFO  es[][o.e.p.PluginsService] loaded module [dot-prefix-validation]
+2026.03.11 05:53:33 INFO  es[][o.e.p.PluginsService] loaded module [x-pack-otel-data]
+2026.03.11 05:53:33 INFO  es[][o.e.p.PluginsService] loaded module [ingest-otel]
+2026.03.11 05:53:34 INFO  es[][o.e.p.PluginsService] loaded module [apm]
+2026.03.11 05:53:36 INFO  es[][o.e.e.NodeEnvironment] using [1] data paths, mounts [[/opt/sonarqube/data (/dev/sda2)]], net usable_space [23.6gb], net total_space [58.7gb], types [ext4]
+2026.03.11 05:53:36 INFO  es[][o.e.e.NodeEnvironment] heap size [512mb], compressed ordinary object pointers [true]
+2026.03.11 05:53:36 INFO  es[][o.e.n.Node] node name [sonarqube], node ID [d3RKPUvTQjqrAD8q0QCLXQ], cluster name [sonarqube], roles [data_frozen, ingest, data_cold, data, remote_cluster_client, master, data_warm, data_content, transform, data_hot, ml]
+2026.03.11 05:53:41 INFO  es[][o.e.f.FeatureService] Registered local node features [cluster.stats.source_modes, desired_node.version_deprecated, features_supported, file_settings, flattened.ignore_above_support, geoip.downloader.database.configuration, get_database_configuration_action.multi_node, health.extended_repository_indicator, knn_retriever_supported, license-trial-independent-version, logsdb_telemetry, logsdb_telemetry_stats, mapper.boolean_dimension, mapper.flattened.ignore_above_with_arrays_support, mapper.ignore_above_index_level_setting, mapper.index_sorting_on_nested, mapper.keyword_dimension_ignore_above, mapper.keyword_normalizer_synthetic_source, mapper.pass_through_priority, mapper.query_index_mode, mapper.range.null_values_off_by_one_fix, mapper.segment_level_fields_stats, mapper.source.synthetic_source_copy_to_fix, mapper.source.synthetic_source_copy_to_inside_objects_fix, mapper.source.synthetic_source_fallback, mapper.source.synthetic_source_stored_fields_advance_fix, mapper.source.synthetic_source_with_copy_to_and_doc_values_false, mapper.subobjects_auto, mapper.subobjects_auto_fixes, mapper.synthetic_source_keep, mapper.track_ignored_source, mapper.vectors.bbq, mapper.vectors.bit_vectors, mapper.vectors.int4_quantization, put_database_configuration_action.ipinfo, random_reranker_retriever_supported, repositories.supports_usage_stats, rest.capabilities_action, rest.local_only_capabilities, retrievers_supported, routing.boolean_routing_path, routing.multi_value_routing_path, script.hamming, script.term_stats, search.vectors.k_param_supported, security.migration_framework, security.queryable_built_in_roles, security.role_mapping_cleanup, security.roles_metadata_flattened, semantic_text.default_elser_2, semantic_text.search_inference_id, simulate.component.template.substitutions, simulate.ignored.fields, simulate.index.template.substitutions, simulate.mapping.addition, simulate.mapping.validation, simulate.mapping.validation.templates, simulate.support.non.template.mapping, standard_retriever_supported, stats.include_disk_thresholds, text_similarity_reranker_retriever_composition_supported, text_similarity_reranker_retriever_supported, tsdb.ts_routing_hash_doc_value_parse_byte_ref, unified_highlighter_matched_fields, usage.data_tiers.precalculate_stats]
+2026.03.11 05:53:41 INFO  es[][o.e.i.r.RecoverySettings] using rate limit [40mb] with [default=40mb, read=0b, write=0b, max=0b]
+2026.03.11 05:53:41 INFO  es[][o.e.c.m.DataStreamGlobalRetentionSettings] Updated global default retention to [null]
+2026.03.11 05:53:41 INFO  es[][o.e.c.m.DataStreamGlobalRetentionSettings] Updated global max retention to [null]
+2026.03.11 05:53:41 INFO  es[][o.e.c.m.DataStreamGlobalRetentionSettings] Updated failures default retention to [30d]
+2026.03.11 05:53:41 INFO  es[][o.e.c.m.DataStreamFailureStoreSettings] Updated data stream name patterns for enabling failure store to [[]]
+2026.03.11 05:53:42 ERROR es[][o.e.x.c.s.SSLService] unsupported ciphers [[TLS_RSA_WITH_AES_256_GCM_SHA384, TLS_RSA_WITH_AES_128_GCM_SHA256, TLS_RSA_WITH_AES_256_CBC_SHA256, TLS_RSA_WITH_AES_128_CBC_SHA256, TLS_RSA_WITH_AES_256_CBC_SHA, TLS_RSA_WITH_AES_128_CBC_SHA]] were requested but cannot be used in this JVM, however there are supported ciphers that will be used [[TLS_AES_256_GCM_SHA384, TLS_AES_128_GCM_SHA256, TLS_CHACHA20_POLY1305_SHA256, TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256, TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256, TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256, TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256, TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256, TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384, TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256, TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA, TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA, TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA]]. If you are trying to use ciphers with a key length greater than 128 bits on an Oracle JVM, you will need to install the unlimited strength JCE policy files.
+2026.03.11 05:53:42 INFO  es[][o.e.x.s.Security] Security is disabled
+2026.03.11 05:53:43 INFO  es[][o.e.x.a.APMPlugin] APM ingest plugin is enabled
+2026.03.11 05:53:43 INFO  es[][o.e.x.c.t.YamlTemplateRegistry] apm index template registry is enabled
+2026.03.11 05:53:43 INFO  es[][o.e.x.o.OTelPlugin] OTel ingest plugin is enabled
+2026.03.11 05:53:43 INFO  es[][o.e.x.c.t.YamlTemplateRegistry] OpenTelemetry index template registry is enabled
+2026.03.11 05:53:43 INFO  es[][o.e.t.a.APM] Sending apm metrics is disabled
+2026.03.11 05:53:43 INFO  es[][o.e.t.a.APM] Sending apm tracing is disabled
+2026.03.11 05:53:43 INFO  es[][o.e.t.n.NettyAllocator] creating NettyAllocator with the following configs: [name=unpooled, suggested_max_allocation_size=1mb, factors={es.unsafe.use_unpooled_allocator=null, g1gc_enabled=true, g1gc_region_size=4mb, heap_size=512mb}]
+2026.03.11 05:53:43 INFO  es[][o.e.d.DiscoveryModule] using discovery type [single-node] and seed hosts providers [settings]
+2026.03.11 05:53:45 INFO  es[][o.e.n.Node] initialized
+2026.03.11 05:53:45 INFO  es[][o.e.n.Node] starting ...
+2026.03.11 05:53:45 INFO  es[][o.e.t.TransportService] publish_address {127.0.0.1:41243}, bound_addresses {127.0.0.1:41243}
+2026.03.11 05:53:46 INFO  es[][o.e.b.BootstrapChecks] explicitly enforcing bootstrap checks
+2026.03.11 05:53:46 INFO  es[][o.e.c.c.ClusterBootstrapService] this node is locked into cluster UUID [JRM13YH2SpeRAWXxgXtsPw] and will not attempt further cluster bootstrapping
+2026.03.11 05:53:46 INFO  es[][o.e.c.s.MasterService] elected-as-master ([1] nodes joined in term 13)[_FINISH_ELECTION_, {sonarqube}{d3RKPUvTQjqrAD8q0QCLXQ}{ioZyhWCKSkW5QlgN26aFyw}{sonarqube}{127.0.0.1}{127.0.0.1:41243}{cdfhilmrstw}{8.19.8}{7000099-8536000} completing election], term: 13, version: 281, delta: master node changed {previous [], current [{sonarqube}{d3RKPUvTQjqrAD8q0QCLXQ}{ioZyhWCKSkW5QlgN26aFyw}{sonarqube}{127.0.0.1}{127.0.0.1:41243}{cdfhilmrstw}{8.19.8}{7000099-8536000}]}
+2026.03.11 05:53:46 INFO  es[][o.e.c.s.ClusterApplierService] master node changed {previous [], current [{sonarqube}{d3RKPUvTQjqrAD8q0QCLXQ}{ioZyhWCKSkW5QlgN26aFyw}{sonarqube}{127.0.0.1}{127.0.0.1:41243}{cdfhilmrstw}{8.19.8}{7000099-8536000}]}, term: 13, version: 281, reason: Publication{term=13, version=281}
+2026.03.11 05:53:46 INFO  es[][o.e.c.c.NodeJoinExecutor] node-join: [{sonarqube}{d3RKPUvTQjqrAD8q0QCLXQ}{ioZyhWCKSkW5QlgN26aFyw}{sonarqube}{127.0.0.1}{127.0.0.1:41243}{cdfhilmrstw}{8.19.8}{7000099-8536000}] with reason [completing election]
+2026.03.11 05:53:46 INFO  es[][o.e.h.AbstractHttpServerTransport] publish_address {127.0.0.1:9001}, bound_addresses {127.0.0.1:9001}
+2026.03.11 05:53:46 INFO  es[][o.e.n.Node] started {sonarqube}{d3RKPUvTQjqrAD8q0QCLXQ}{ioZyhWCKSkW5QlgN26aFyw}{sonarqube}{127.0.0.1}{127.0.0.1:41243}{cdfhilmrstw}{8.19.8}{7000099-8536000}{rack_id=sonarqube, xpack.installed=true}
+2026.03.11 05:53:47 INFO  es[][o.e.l.ClusterStateLicenseService] license [852b6397-ac24-4ed7-954c-bce539772e75] mode [basic] - valid
+2026.03.11 05:53:47 INFO  es[][o.e.c.f.AbstractFileWatchingService] starting file watcher ...
+2026.03.11 05:53:47 INFO  es[][o.e.g.GatewayService] recovered [6] indices into cluster_state
+2026.03.11 05:53:47 INFO  es[][o.e.c.f.AbstractFileWatchingService] file settings service up and running [tid=53]
+2026.03.11 05:53:47 INFO  es[][o.e.r.s.FileSettingsService] setting file [/opt/sonarqube/data/es8/config/operator/settings.json] not found, initializing [file_settings] as empty
+2026.03.11 05:53:48 INFO  es[][o.e.h.n.s.HealthNodeTaskExecutor] Node [{sonarqube}{d3RKPUvTQjqrAD8q0QCLXQ}] is selected as the current health node.
+2026.03.11 05:53:52 INFO  es[][o.e.c.r.a.AllocationService] current.health="GREEN" message="Cluster health status changed from [RED] to [GREEN] (reason: [shards started [[metadatas][0]]])." previous.health="RED" reason="shards started [[metadatas][0]]"
+2026.03.11 06:12:48 WARN  es[][o.e.m.j.JvmGcMonitorService] [gc][young][1106][11] duration [6.4s], collections [1]/[7.2s], total [6.4s]/[6.7s], memory [315.3mb]->[57.2mb]/[512mb], all_pools {[CodeHeap 'non-nmethods'] [2.3mb]->[2.3mb]/[5.5mb]}{[Metaspace] [104.4mb]->[104.4mb]/[0b]}{[CodeHeap 'profiled nmethods'] [18.3mb]->[18.3mb]/[117.2mb]}{[Compressed Class Space] [13.7mb]->[13.7mb]/[1gb]}{[young] [268mb]->[0b]/[0b]}{[old] [15.3mb]->[26.7mb]/[512mb]}{[survivor] [32mb]->[30.4mb]/[0b]}{[CodeHeap 'non-profiled nmethods'] [7.5mb]->[7.5mb]/[117.2mb]}
+2026.03.11 06:12:48 WARN  es[][o.e.t.ThreadPool] timer thread slept for [6.5s/6575ms] on absolute clock which is above the warn threshold of [5000ms]
+2026.03.11 06:12:49 WARN  es[][o.e.m.j.JvmGcMonitorService] [gc][1106] overhead, spent [6.4s] collecting in the last [7.2s]
+2026.03.11 06:12:49 WARN  es[][o.e.t.ThreadPool] timer thread slept for [6.5s/6575018344ns] on relative clock which is above the warn threshold of [5000ms]
