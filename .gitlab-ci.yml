@@ -230,7 +230,7 @@ generate-report:
   when: always
   script:
     - echo "📋 Generating final pipeline security report..."
-    - cat > generate_report.py << 'PYEOF'
+    - python - << 'PYTHON'
 import json
 import os
 from datetime import datetime
@@ -297,8 +297,7 @@ with open("final-security-report.txt", "w") as f:
     f.write(report)
 
 print("✅ Final report generated!")
-PYEOF
-    - python generate_report.py
+PYTHON
   artifacts:
     name: "final-report-$CI_COMMIT_SHORT_SHA"
     when: always
