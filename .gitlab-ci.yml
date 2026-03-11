@@ -166,8 +166,6 @@ quality-gate:
 
   dependencies:
     - sonarqube-sast
-  tags:
-    - docker
 
 # # ── STAGE 6: FINAL REPORT ─────────────────────────────────
 # generate-report:
