@@ -392,3 +392,29 @@
 172.18.0.6 - - [11/Mar/2026:07:50:40 +0000] "GET /api/metrics/search?ps=500&p=1 HTTP/1.1" 200 - "-" "ScannerCLI/8.0.1.6346" "79774e3b-60da-46e7-8420-70838fe5bc8c" 170
 172.18.0.6 - - [11/Mar/2026:07:51:01 +0000] "POST /api/ce/submit?projectKey=devops-security-lab HTTP/1.1" 200 76 "-" "ScannerCLI/8.0.1.6346" "8e84638f-ddff-4cd8-a4f5-5ea6dda2831b" 103
 172.18.0.6 - - [11/Mar/2026:07:52:46 +0000] "GET /api/qualitygates/project_status?projectKey=devops-security-lab HTTP/1.1" 200 - "-" "python-requests/2.32.5" "3f0a9601-fd54-47e5-a3ec-e0d0696182b7" 58
+172.18.0.6 - - [11/Mar/2026:08:19:58 +0000] "GET /api/v2/analysis/version HTTP/1.1" 200 13 "-" "ScannerCLI/8.0.1.6346" "a0b3aa99-8832-4c6b-9634-d599daad9c14" 163
+172.18.0.6 - - [11/Mar/2026:08:19:58 +0000] "GET /api/v2/analysis/jres?os=linux&arch=x86_64 HTTP/1.1" 200 - "-" "ScannerCLI/8.0.1.6346" "4201eef6-2920-4dd3-9582-92e22c6fe153" 112
+172.18.0.6 - - [11/Mar/2026:08:20:02 +0000] "GET /api/v2/analysis/jres/cf5ae9d5-5e4c-4f76-bbe8-e574f469bdf5 HTTP/1.1" 200 - "-" "ScannerCLI/8.0.1.6346" "784998cc-6a93-4872-8a47-34e6f463e7c9" 2932
+172.18.0.6 - - [11/Mar/2026:08:20:15 +0000] "GET /api/v2/analysis/engine HTTP/1.1" 200 - "-" "ScannerCLI/8.0.1.6346" "18fe3496-4f87-48eb-9af3-f684aca5b7f6" 21
+172.18.0.6 - - [11/Mar/2026:08:20:18 +0000] "GET /api/v2/analysis/engine HTTP/1.1" 200 - "-" "ScannerCLI/8.0.1.6346" "445eedf3-10d9-4245-a7c8-ea5f37480fca" 3438
+172.18.0.6 - - [11/Mar/2026:08:20:29 +0000] "GET /api/settings/values.protobuf HTTP/1.1" 200 7177 "-" "ScannerCLI/8.0.1.6346" "4cbdd635-1601-4631-98e2-c33f3eabbc2a" 35
+172.18.0.6 - - [11/Mar/2026:08:20:29 +0000] "GET /api/plugins/installed HTTP/1.1" 200 - "-" "ScannerCLI/8.0.1.6346" "2c53f5b4-6a94-4577-9e0d-e3bb9bab513d" 52
+172.18.0.6 - - [11/Mar/2026:08:20:30 +0000] "GET /api/plugins/download?plugin=cayc HTTP/1.1" 200 - "-" "ScannerCLI/8.0.1.6346" "ae84f71c-dc2e-40df-852a-3ab563f8e422" 22
+172.18.0.6 - - [11/Mar/2026:08:20:31 +0000] "GET /api/plugins/download?plugin=iac HTTP/1.1" 200 - "-" "ScannerCLI/8.0.1.6346" "5368f5f1-2b22-4a5f-8a55-1bf2042eb27b" 726
+172.18.0.6 - - [11/Mar/2026:08:20:31 +0000] "GET /api/plugins/download?plugin=text HTTP/1.1" 200 - "-" "ScannerCLI/8.0.1.6346" "cebec1d2-b8c4-4811-a2a9-25ddeab694e5" 85
+172.18.0.6 - - [11/Mar/2026:08:20:32 +0000] "GET /api/settings/values.protobuf?component=devops-security-lab HTTP/1.1" 200 7187 "-" "ScannerCLI/8.0.1.6346" "0c86866e-04a1-4334-a58a-6010d6ae6125" 71
+172.18.0.6 - - [11/Mar/2026:08:20:33 +0000] "GET /api/qualityprofiles/search.protobuf?project=devops-security-lab HTTP/1.1" 200 3247 "-" "ScannerCLI/8.0.1.6346" "bdfa265e-374d-4a0e-be21-ee54082e910a" 99
+172.18.0.6 - - [11/Mar/2026:08:20:33 +0000] "GET /api/v2/analysis/active_rules?projectKey=devops-security-lab HTTP/1.1" 200 - "-" "ScannerCLI/8.0.1.6346" "3da98608-64cf-46ad-849c-c0c5659506c1" 435
+172.18.0.6 - - [11/Mar/2026:08:20:33 +0000] "GET /api/analysis_cache/get?project=devops-security-lab HTTP/1.1" 200 5123 "-" "ScannerCLI/8.0.1.6346" "39ec507f-c5f8-4bcb-b2e2-5a3f1381e052" 15
+172.18.0.6 - - [11/Mar/2026:08:20:33 +0000] "GET /api/languages/list HTTP/1.1" 200 - "-" "ScannerCLI/8.0.1.6346" "dbb3d638-cdfe-4001-ad43-b1b3578d5041" 9
+172.18.0.6 - - [11/Mar/2026:08:20:34 +0000] "GET /api/features/list HTTP/1.1" 200 - "-" "ScannerCLI/8.0.1.6346" "a36511ef-a8ba-4f96-a2c7-8b26b1303f80" 11
+172.18.0.6 - - [11/Mar/2026:08:20:39 +0000] "GET /api/plugins/download?plugin=javascript HTTP/1.1" 200 - "-" "ScannerCLI/8.0.1.6346" "8c3100b7-7a61-4444-8172-587ca178f7e5" 5126
+172.18.0.6 - - [11/Mar/2026:08:20:43 +0000] "GET /api/plugins/download?plugin=python HTTP/1.1" 200 - "-" "ScannerCLI/8.0.1.6346" "7243e666-0910-4053-a587-f76b2ece8805" 981
+172.18.0.6 - - [11/Mar/2026:08:20:44 +0000] "GET /api/plugins/download?plugin=xml HTTP/1.1" 200 - "-" "ScannerCLI/8.0.1.6346" "cd758b35-9d17-4c4e-81d0-a3d53a28fc5c" 196
+172.18.0.6 - - [11/Mar/2026:08:20:45 +0000] "GET /batch/project.protobuf?key=devops-security-lab HTTP/1.1" 200 486 "-" "ScannerCLI/8.0.1.6346" "71ba30be-0baf-40c1-ab5a-7c2e5f2c9afb" 88
+172.18.0.6 - - [11/Mar/2026:08:20:46 +0000] "GET /api/metrics/search?ps=500&p=1 HTTP/1.1" 200 - "-" "ScannerCLI/8.0.1.6346" "37916c92-2c0f-4ea1-977d-3682775e3331" 20
+172.18.0.6 - - [11/Mar/2026:08:21:02 +0000] "POST /api/ce/submit?projectKey=devops-security-lab HTTP/1.1" 200 76 "-" "ScannerCLI/8.0.1.6346" "451bbae4-ec6f-40ae-970b-6de73ff8bfbd" 183
+172.18.0.6 - - [11/Mar/2026:08:22:21 +0000] "GET /api/qualitygates/project_status?projectKey=devops-security-lab HTTP/1.1" 200 - "-" "python-requests/2.32.5" "0547fdc4-4d89-4dc5-9546-d70190cc0ede" 30
+172.18.0.1 - - [11/Mar/2026:08:25:31 +0000] "GET /api/project_branches/list?project=devops-security-lab HTTP/1.1" 200 - "http://localhost:9000/project/quality_gate?id=devops-security-lab" "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:148.0) Gecko/20100101 Firefox/148.0" "cf14807a-5fd6-4e40-8458-1e3532789d1c" 108
+172.18.0.1 - - [11/Mar/2026:08:25:31 +0000] "GET /api/settings/values?keys=sonar.architecture.visualization.enabled HTTP/1.1" 200 - "http://localhost:9000/project/quality_gate?id=devops-security-lab" "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:148.0) Gecko/20100101 Firefox/148.0" "515b43ab-64d3-432d-b2ab-8873dd2b0731" 178
+172.18.0.1 - - [11/Mar/2026:08:25:31 +0000] "GET /api/v2/users-management/users?q=admin HTTP/1.1" 200 - "http://localhost:9000/project/quality_gate?id=devops-security-lab" "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:148.0) Gecko/20100101 Firefox/148.0" "d2558824-3d7d-451a-9a99-e94e78adee69" 669

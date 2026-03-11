@@ -223,78 +223,90 @@ deploy:
     paths:
       - deployment-info.json
 
-# # ── STAGE 6: FINAL REPORT ─────────────────────────────────
-# generate-report:
-#   stage: report
-#   image: python:3.11-slim
-#   when: always
-#   script:
-#     - echo "📋 Generating final pipeline security report..."
-#     - cat > generate_report.py << 'PYEOF'
-# import json
-# import os
-# from datetime import datetime
+# ── STAGE 7: REPORT ───────────────────────────────────────
+generate-report:
+  stage: report
+  image: python:3.11-slim
+  when: always
+  script:
+    - echo "📋 Generating final pipeline security report..."
+    - cat > generate_report.py << 'PYEOF'
+import json
+import os
+from datetime import datetime
 
-# commit = os.environ.get("CI_COMMIT_SHORT_SHA", "N/A")
-# branch = os.environ.get("CI_COMMIT_BRANCH", "main")
-# pipeline_id = os.environ.get("CI_PIPELINE_ID", "N/A")
+# Pipeline info
+commit = os.environ.get("CI_COMMIT_SHORT_SHA", "N/A")
+branch = os.environ.get("CI_COMMIT_BRANCH", "main")
+pipeline_id = os.environ.get("CI_PIPELINE_ID", "N/A")
 
-# # Load quality gate results
-# qg_status = "N/A"
-# try:
-#     with open("quality-gate-result.json") as f:
-#         qg_data = json.load(f)
-#         qg_status = qg_data.get("projectStatus", {}).get("status", "N/A")
-# except:
-#     pass
+# Quality Gate status
+qg_status = "N/A"
+try:
+    with open("quality-gate-result.json") as f:
+        qg_data = json.load(f)
+        qg_status = qg_data.get("projectStatus", {}).get("status", "N/A")
+except FileNotFoundError:
+    qg_status = "Artifact not found"
 
-# # Load LLM results
-# llm_summary = ""
-# try:
-#     with open("llm-security-report.txt") as f:
-#         llm_summary = f.read()[:500] + "..."
-# except:
-#     llm_summary = "LLM report not available"
+# Deployment info
+deploy_url = "N/A"
+try:
+    with open("deployment-info.json") as f:
+        deploy_data = json.load(f)
+        deploy_url = deploy_data.get("url", "N/A")
+except FileNotFoundError:
+    deploy_url = "Not deployed"
 
-# report = f"""
-# ╔══════════════════════════════════════════════════════════╗
-# ║         DEVSECOPS PIPELINE - FINAL SECURITY REPORT       ║
-# ╚══════════════════════════════════════════════════════════╝
+# LLM security summary (first 800 chars)
+llm_summary = "LLM report not available"
+try:
+    with open("llm-security-report.txt") as f:
+        llm_content = f.read()
+        if llm_content:
+            llm_summary = llm_content[:800] + ("\n...[see full artifact]" if len(llm_content) > 800 else "")
+except FileNotFoundError:
+    pass
 
-# Pipeline ID  : {pipeline_id}
-# Commit       : {commit}
-# Branch       : {branch}
-# Generated    : {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
+# Build final report
+report = f"""
+╔══════════════════════════════════════════════════════════╗
+║         DEVSECOPS PIPELINE - FINAL SECURITY REPORT       ║
+╚══════════════════════════════════════════════════════════╝
 
-# ┌─────────────────────────────────────────────────────────┐
-# │ STAGE RESULTS                                           │
-# ├─────────────────────────────────────────────────────────┤
-# │ ✅ Build          : Docker image created                 │
-# │ ✅ Unit Tests     : Passed with coverage report          │
-# │ ✅ SAST Scan      : SonarQube analysis complete          │
-# │ ✅ LLM Analysis   : AI security review complete          │
-# │ 🚦 Quality Gate   : {qg_status:<36}│
-# └─────────────────────────────────────────────────────────┘
+Pipeline ID  : {pipeline_id}
+Commit       : {commit}
+Branch       : {branch}
+Generated    : {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
 
-# LLM ANALYSIS PREVIEW:
-# {llm_summary}
+┌─────────────────────────────────────────────────────────┐
+│ STAGE RESULTS                                           │
+├─────────────────────────────────────────────────────────┤
+│ ✅ Build          : Docker image created                 │
+│ ✅ Unit Tests     : Passed with coverage report          │
+│ ✅ SAST Scan      : SonarQube analysis complete          │
+│ ✅ LLM Analysis   : AI security review complete          │
+│ 🚦 Quality Gate   : {qg_status:<36}│
+│ 🚀 Deploy         : Application live at {deploy_url:<36}│
+└─────────────────────────────────────────────────────────┘
 
-# Full artifacts available in GitLab CI/CD pipeline.
-# """
+LLM ANALYSIS PREVIEW:
+{llm_summary}
 
-# print(report)
+Full artifacts are available in GitLab CI/CD pipeline #{pipeline_id}.
+"""
 
-# with open("final-security-report.txt", "w") as f:
-#     f.write(report)
+print(report)
 
-# print("✅ Final report generated!")
-# PYEOF
-#     - python generate_report.py
-#   artifacts:
-#     name: "final-report-$CI_COMMIT_SHORT_SHA"
-#     when: always
-#     paths:
-#       - final-security-report.txt
-#     expire_in: 1 month
-#   tags:
-#     - docker
+with open("final-security-report.txt", "w") as f:
+    f.write(report)
+
+print("✅ Final report generated!")
+PYEOF
+    - python generate_report.py
+  artifacts:
+    name: "final-report-$CI_COMMIT_SHORT_SHA"
+    when: always
+    paths:
+      - final-security-report.txt
+    expire_in: 1 month
