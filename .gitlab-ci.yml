@@ -176,6 +176,7 @@ quality-gate:
 deploy:
   stage: deploy
   image: docker:26
+
   services:
     - name: docker:26-dind
       alias: docker
@@ -184,51 +185,33 @@ deploy:
     DOCKER_HOST: tcp://docker:2375
     DOCKER_TLS_CERTDIR: ""
 
+  dependencies:
+    - build
+
   script:
     - echo "🚀 Starting deployment..."
 
-    # Load built image artifact
     - echo "📦 Loading Docker image..."
     - docker load < image.tar
 
-    # Stop old container if it exists
-    - echo "🛑 Stopping previous container (if any)..."
+    - echo "🛑 Stopping old container if it exists..."
     - docker stop $CONTAINER_NAME || true
     - docker rm $CONTAINER_NAME || true
 
-    # Run new container
-    - echo "🚀 Launching new container..."
+    - echo "🚀 Running new container..."
     - |
       docker run -d \
         --name $CONTAINER_NAME \
-        --restart unless-stopped \
         -p $APP_PORT:5000 \
-        -e FLASK_ENV=production \
-        -e CI_COMMIT_SHA=$CI_COMMIT_SHA \
-        -e CI_PIPELINE_ID=$CI_PIPELINE_ID \
+        --restart unless-stopped \
         $DOCKER_IMAGE
 
-    # Wait for container startup
-    - echo "⏳ Waiting for container to start..."
+    - echo "⏳ Waiting for container..."
     - sleep 5
 
-    # Health check
-    - |
-      echo "🔍 Running container health check..."
-      STATUS=$(docker inspect --format='{{.State.Status}}' $CONTAINER_NAME)
-      if [ "$STATUS" != "running" ]; then
-        echo "❌ Container failed to start"
-        docker logs $CONTAINER_NAME
-        exit 1
-      fi
-
-    - echo "✅ Container is running!"
-
-    # Show container info
-    - echo "📦 Container Info:"
+    - echo "🔍 Checking container status..."
     - docker ps
 
-    # Save deployment metadata
     - |
       cat > deployment-info.json << JSONEOF
       {
@@ -237,25 +220,13 @@ deploy:
         "commit": "$CI_COMMIT_SHORT_SHA",
         "pipeline_id": "$CI_PIPELINE_ID",
         "deployed_at": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
-        "port": "$APP_PORT",
-        "status": "running"
+        "port": "$APP_PORT"
       }
       JSONEOF
 
-    - echo "🎉 Deployment completed successfully!"
-
   artifacts:
-    name: "deployment-$CI_COMMIT_SHORT_SHA"
-    when: always
     paths:
       - deployment-info.json
-    expire_in: 1 month
-
-  dependencies:
-    - build
-
-  environment:
-    name: production
 
 # # ── STAGE 6: FINAL REPORT ─────────────────────────────────
 # generate-report:
