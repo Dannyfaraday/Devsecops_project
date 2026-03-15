@@ -1,3 +1,4 @@
+
 services:
 
   # ── GitLab CE ──────────────────────────────────────────
@@ -101,6 +102,21 @@ services:
       - devops-net
     depends_on:
       - prometheus
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:latest
+    container_name: cadvisor
+    restart: unless-stopped
+    privileged: true
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    ports:
+      - "8081:8080"
+    networks:
+      - devops-net
 
 networks:
   devops-net:

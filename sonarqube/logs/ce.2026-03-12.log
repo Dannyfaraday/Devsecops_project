@@ -1,0 +1,65 @@
+2026.03.12 06:01:34 WARN  ce[][c.z.h.p.HikariPool] HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=14m10s22ms949µs589ns).
+2026.03.12 06:03:26 WARN  ce[][c.z.h.p.HikariPool] HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m59s667ms296µs945ns).
+2026.03.12 07:34:33 INFO  ce[][o.s.p.ProcessEntryPoint] Starting Compute Engine
+2026.03.12 07:34:33 INFO  ce[][o.s.ce.app.CeServer] Compute Engine starting up...
+2026.03.12 07:34:34 INFO  ce[][o.s.d.DefaultDatabase] Create JDBC data source for jdbc:postgresql://sonar-db:5432/sonarqube
+2026.03.12 07:34:34 INFO  ce[][c.z.h.HikariDataSource] HikariPool-1 - Starting...
+2026.03.12 07:34:35 INFO  ce[][c.z.h.p.HikariPool] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@5365490d
+2026.03.12 07:34:35 INFO  ce[][c.z.h.HikariDataSource] HikariPool-1 - Start completed.
+2026.03.12 07:34:41 INFO  ce[][o.s.s.p.ServerFileSystemImpl] SonarQube home: /opt/sonarqube
+2026.03.12 07:34:42 INFO  ce[][o.s.c.c.CePluginRepository] Load plugins
+2026.03.12 07:34:49 INFO  ce[][o.s.c.c.ComputeEngineContainerImpl] Running Community edition
+2026.03.12 07:34:50 INFO  ce[][o.s.ce.app.CeServer] Compute Engine is started
+2026.03.12 08:53:32 INFO  ce[][o.s.p.ProcessEntryPoint] Starting Compute Engine
+2026.03.12 08:53:32 INFO  ce[][o.s.ce.app.CeServer] Compute Engine starting up...
+2026.03.12 08:53:38 INFO  ce[][o.s.d.DefaultDatabase] Create JDBC data source for jdbc:postgresql://sonar-db:5432/sonarqube
+2026.03.12 08:53:38 INFO  ce[][c.z.h.HikariDataSource] HikariPool-1 - Starting...
+2026.03.12 08:53:40 INFO  ce[][c.z.h.p.HikariPool] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@1392eb1f
+2026.03.12 08:53:40 INFO  ce[][c.z.h.HikariDataSource] HikariPool-1 - Start completed.
+2026.03.12 08:54:05 INFO  ce[][o.s.s.p.ServerFileSystemImpl] SonarQube home: /opt/sonarqube
+2026.03.12 08:54:07 INFO  ce[][o.s.c.c.CePluginRepository] Load plugins
+2026.03.12 08:54:29 INFO  ce[][o.s.c.c.ComputeEngineContainerImpl] Running Community edition
+2026.03.12 08:54:29 INFO  ce[][o.s.ce.app.CeServer] Compute Engine is started
+2026.03.12 14:30:19 INFO  ce[][o.s.p.ProcessEntryPoint] Gracefully stopping process
+2026.03.12 14:30:21 WARN  ce[][c.z.h.pool.PoolBase] HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@57119446 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+2026.03.12 14:30:21 INFO  ce[][o.s.ce.app.CeServer] Compute Engine is stopping...
+2026.03.12 14:34:49 INFO  ce[][o.s.p.ProcessEntryPoint] Starting Compute Engine
+2026.03.12 14:34:49 INFO  ce[][o.s.ce.app.CeServer] Compute Engine starting up...
+2026.03.12 14:34:52 INFO  ce[][o.s.d.DefaultDatabase] Create JDBC data source for jdbc:postgresql://sonar-db:5432/sonarqube
+2026.03.12 14:34:53 INFO  ce[][c.z.h.HikariDataSource] HikariPool-1 - Starting...
+2026.03.12 14:34:54 INFO  ce[][c.z.h.p.HikariPool] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@37727a80
+2026.03.12 14:34:54 INFO  ce[][c.z.h.HikariDataSource] HikariPool-1 - Start completed.
+2026.03.12 14:35:10 INFO  ce[][o.s.s.p.ServerFileSystemImpl] SonarQube home: /opt/sonarqube
+2026.03.12 14:35:11 INFO  ce[][o.s.c.c.CePluginRepository] Load plugins
+2026.03.12 14:35:23 INFO  ce[][o.s.c.c.ComputeEngineContainerImpl] Running Community edition
+2026.03.12 14:35:24 INFO  ce[][o.s.ce.app.CeServer] Compute Engine is started
+2026.03.12 14:54:59 INFO  ce[][o.s.p.ProcessEntryPoint] Starting Compute Engine
+2026.03.12 14:54:59 INFO  ce[][o.s.ce.app.CeServer] Compute Engine starting up...
+2026.03.12 14:55:02 INFO  ce[][o.s.d.DefaultDatabase] Create JDBC data source for jdbc:postgresql://sonar-db:5432/sonarqube
+2026.03.12 14:55:03 INFO  ce[][c.z.h.HikariDataSource] HikariPool-1 - Starting...
+2026.03.12 14:55:03 INFO  ce[][c.z.h.p.HikariPool] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@1392eb1f
+2026.03.12 14:55:03 INFO  ce[][c.z.h.HikariDataSource] HikariPool-1 - Start completed.
+2026.03.12 14:55:19 INFO  ce[][o.s.s.p.ServerFileSystemImpl] SonarQube home: /opt/sonarqube
+2026.03.12 14:55:25 INFO  ce[][o.s.c.c.CePluginRepository] Load plugins
+2026.03.12 14:56:00 INFO  ce[][o.s.c.c.ComputeEngineContainerImpl] Running Community edition
+2026.03.12 14:56:02 INFO  ce[][o.s.ce.app.CeServer] Compute Engine is started
+2026.03.12 15:08:41 INFO  ce[][o.s.p.ProcessEntryPoint] Starting Compute Engine
+2026.03.12 15:08:41 INFO  ce[][o.s.ce.app.CeServer] Compute Engine starting up...
+2026.03.12 15:08:48 INFO  ce[][o.s.d.DefaultDatabase] Create JDBC data source for jdbc:postgresql://sonar-db:5432/sonarqube
+2026.03.12 15:08:48 INFO  ce[][c.z.h.HikariDataSource] HikariPool-1 - Starting...
+2026.03.12 15:08:50 INFO  ce[][c.z.h.p.HikariPool] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@2a58a03d
+2026.03.12 15:08:50 INFO  ce[][c.z.h.HikariDataSource] HikariPool-1 - Start completed.
+2026.03.12 15:09:10 INFO  ce[][o.s.s.p.ServerFileSystemImpl] SonarQube home: /opt/sonarqube
+2026.03.12 15:09:15 INFO  ce[][o.s.c.c.CePluginRepository] Load plugins
+2026.03.12 15:09:37 INFO  ce[][o.s.c.c.ComputeEngineContainerImpl] Running Community edition
+2026.03.12 15:09:38 INFO  ce[][o.s.ce.app.CeServer] Compute Engine is started
+2026.03.12 16:15:20 INFO  ce[][o.s.p.ProcessEntryPoint] Starting Compute Engine
+2026.03.12 16:15:20 INFO  ce[][o.s.ce.app.CeServer] Compute Engine starting up...
+2026.03.12 16:15:22 INFO  ce[][o.s.d.DefaultDatabase] Create JDBC data source for jdbc:postgresql://sonar-db:5432/sonarqube
+2026.03.12 16:15:23 INFO  ce[][c.z.h.HikariDataSource] HikariPool-1 - Starting...
+2026.03.12 16:15:24 INFO  ce[][c.z.h.p.HikariPool] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@4f5b0089
+2026.03.12 16:15:24 INFO  ce[][c.z.h.HikariDataSource] HikariPool-1 - Start completed.
+2026.03.12 16:15:32 INFO  ce[][o.s.s.p.ServerFileSystemImpl] SonarQube home: /opt/sonarqube
+2026.03.12 16:15:33 INFO  ce[][o.s.c.c.CePluginRepository] Load plugins
+2026.03.12 16:15:38 INFO  ce[][o.s.c.c.ComputeEngineContainerImpl] Running Community edition
+2026.03.12 16:15:39 INFO  ce[][o.s.ce.app.CeServer] Compute Engine is started

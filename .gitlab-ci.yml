@@ -238,3 +238,4 @@ generate-report:
     paths:
       - final-security-report.txt
     expire_in: 1 month
+

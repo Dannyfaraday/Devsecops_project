@@ -1,0 +1,455 @@
+2026.03.12 06:01:32 WARN  web[][c.z.h.p.HikariPool] HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=14m21s506ms782µs281ns).
+2026.03.12 06:01:36 ERROR web[][o.s.s.m.ElasticSearchMetricTask] Failed to query ES status
+org.sonar.server.es.ElasticsearchException: Fail to execute es request
+	at org.sonar.server.es.EsClient.execute(EsClient.java:502)
+	at org.sonar.server.es.EsClient.execute(EsClient.java:494)
+	at org.sonar.server.es.EsClient.clusterHealthV2(EsClient.java:355)
+	at org.sonar.server.monitoring.ElasticSearchMetricTask.updateElasticSearchHealthStatus(ElasticSearchMetricTask.java:55)
+	at org.sonar.server.monitoring.ElasticSearchMetricTask.run(ElasticSearchMetricTask.java:49)
+	at org.sonar.server.monitoring.MainCollector.lambda$start$0(MainCollector.java:54)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java:358)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: java.net.SocketTimeoutException: 60,000 milliseconds timeout on connection http-outgoing-1 [ACTIVE]
+	at org.elasticsearch.client.RestClient.extractAndWrapCause(RestClient.java:919)
+	at org.elasticsearch.client.RestClient.performRequest(RestClient.java:304)
+	at org.elasticsearch.client.RestClient.performRequest(RestClient.java:292)
+	at co.elastic.clients.transport.rest_client.RestClientHttpClient.performRequest(RestClientHttpClient.java:92)
+	at co.elastic.clients.transport.ElasticsearchTransportBase.performRequest(ElasticsearchTransportBase.java:145)
+	at co.elastic.clients.elasticsearch.cluster.ElasticsearchClusterClient.health(ElasticsearchClusterClient.java:387)
+	at co.elastic.clients.elasticsearch.cluster.ElasticsearchClusterClient.health(ElasticsearchClusterClient.java:415)
+	at org.sonar.server.es.EsClient.lambda$clusterHealthV2$27(EsClient.java:355)
+	at org.sonar.server.es.EsClient.execute(EsClient.java:500)
+	... 11 common frames omitted
+Caused by: java.net.SocketTimeoutException: 60,000 milliseconds timeout on connection http-outgoing-1 [ACTIVE]
+	at org.apache.http.nio.protocol.HttpAsyncRequestExecutor.timeout(HttpAsyncRequestExecutor.java:387)
+	at org.apache.http.impl.nio.client.InternalIODispatch.onTimeout(InternalIODispatch.java:98)
+	at org.apache.http.impl.nio.client.InternalIODispatch.onTimeout(InternalIODispatch.java:40)
+	at org.apache.http.impl.nio.reactor.AbstractIODispatch.timeout(AbstractIODispatch.java:175)
+	at org.apache.http.impl.nio.reactor.BaseIOReactor.sessionTimedOut(BaseIOReactor.java:261)
+	at org.apache.http.impl.nio.reactor.AbstractIOReactor.timeoutCheck(AbstractIOReactor.java:502)
+	at org.apache.http.impl.nio.reactor.BaseIOReactor.validate(BaseIOReactor.java:211)
+	at org.apache.http.impl.nio.reactor.AbstractIOReactor.execute(AbstractIOReactor.java:280)
+	at org.apache.http.impl.nio.reactor.BaseIOReactor.execute(BaseIOReactor.java:104)
+	at org.apache.http.impl.nio.reactor.AbstractMultiworkerIOReactor$Worker.run(AbstractMultiworkerIOReactor.java:591)
+	... 1 common frames omitted
+2026.03.12 07:10:51 INFO  web[][o.s.p.ProcessEntryPoint] Starting Web Server
+2026.03.12 07:11:10 INFO  web[][o.s.s.a.TomcatHttpConnectorFactory] Starting Tomcat on port 9000
+2026.03.12 07:12:56 WARN  web[][o.a.c.c.StandardHost] appBase on host [localhost] is a parent folder of CATALINA_BASE, which is a bad idea
+2026.03.12 07:14:11 INFO  web[][o.s.s.p.LogServerVersion] SonarQube Server / 26.3.0.120487 / 358ce654b5db4f1b2459698408d9ef11738028b6
+2026.03.12 07:14:13 INFO  web[][o.s.d.DefaultDatabase] Create JDBC data source for jdbc:postgresql://sonar-db:5432/sonarqube
+2026.03.12 07:14:16 INFO  web[][c.z.h.HikariDataSource] HikariPool-1 - Starting...
+2026.03.12 07:14:26 INFO  web[][c.z.h.p.HikariPool] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@4f453e63
+2026.03.12 07:14:26 INFO  web[][c.z.h.HikariDataSource] HikariPool-1 - Start completed.
+2026.03.12 07:16:40 INFO  web[][o.s.s.p.ServerFileSystemImpl] SonarQube home: /opt/sonarqube
+2026.03.12 07:16:41 INFO  web[][o.s.s.u.SystemPasscodeImpl] System authentication by passcode is disabled
+2026.03.12 07:17:41 INFO  web[][o.s.s.p.ServerPluginManager] Deploy C# Code Quality and Security / 10.19.0.132793 / 0cda5ff30c75dfb5592de4e28477eb7b8cafdec0
+2026.03.12 07:17:41 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Clean as You Code / 2.6.0.3665 / 55c5ecf4a75806328950c2526ed2660a69e5376b
+2026.03.12 07:17:41 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Flex Code Quality and Security / 2.16.0.6009 / 0744c7c016f9a139d4440b200715bddef86da8d4
+2026.03.12 07:17:41 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Go Code Quality and Security / 1.33.0.5387 / 51480ad48b9197f7d397be98eb8ff6559fafc8bb
+2026.03.12 07:17:42 INFO  web[][o.s.s.p.ServerPluginManager] Deploy HTML Code Quality and Security / 3.24.0.7341 / a14e4c2e9307b6649ee4ed1dae05cf4a8dea1461
+2026.03.12 07:17:42 INFO  web[][o.s.s.p.ServerPluginManager] Deploy IaC Code Quality and Security / 2.6.1.19203 / null
+2026.03.12 07:17:42 INFO  web[][o.s.s.p.ServerPluginManager] Deploy JaCoCo / 1.4.0.4946 / 6f20b27e834345cfd11e45e0425ca4b791ac9749
+2026.03.12 07:17:42 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Java Advanced Code Quality Analyzer / 8.16.3.1589 / 5adbbee8f35af5b7671a7e04b7fe9682187ee7c6
+2026.03.12 07:17:42 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Java Code Quality and Security / 8.24.0.42567 / 9444b205639f9873645b17975648d824b1780fc7
+2026.03.12 07:17:42 INFO  web[][o.s.s.p.ServerPluginManager] Deploy JavaScript/TypeScript/CSS Code Quality and Security / 11.8.0.37897 / c22075fe2504fd2dcf76e69232fe1b55a8bd1542
+2026.03.12 07:17:42 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Kotlin Code Quality and Security / 3.4.0.8957 / 1283949fe4a89873c8414529bf4421403aa4bfeb
+2026.03.12 07:17:42 INFO  web[][o.s.s.p.ServerPluginManager] Deploy PHP Code Quality and Security / 3.54.0.15452 / null
+2026.03.12 07:17:42 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Python Code Quality and Security / 5.18.0.31561 / 8d44684a869ce9601dfe0f9fc03882af9f5536b7
+2026.03.12 07:17:42 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Ruby Code Quality and Security / 1.22.0.1992 / 0fc5990784a5d40863a40ce21cd4258a0c05e4a1
+2026.03.12 07:17:42 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Rust Code Quality and Security / 1.3.0.2446 / null
+2026.03.12 07:17:42 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Scala Code Quality and Security / 1.21.0.1997 / 1791ad800245ba133bce689b6650f95330c035eb
+2026.03.12 07:17:42 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Text Code Quality and Security / 2.41.0.10709 / null
+2026.03.12 07:17:42 INFO  web[][o.s.s.p.ServerPluginManager] Deploy VB.NET Code Quality and Security / 10.19.0.132793 / 0cda5ff30c75dfb5592de4e28477eb7b8cafdec0
+2026.03.12 07:17:42 INFO  web[][o.s.s.p.ServerPluginManager] Deploy XML Code Quality and Security / 2.16.0.7616 / 3a1ad4a42cbdde65f7943b28e4ff3b86a2033f50
+2026.03.12 07:22:00 INFO  web[][o.s.s.p.d.m.c.PostgresCharsetHandler] Verify that database charset supports UTF8
+2026.03.12 07:22:38 INFO  web[][o.s.s.e.EsClientProvider] Connected to local Elasticsearch: [http://localhost:9001]
+2026.03.12 07:24:06 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.WebServiceFilter@2d6a0766 [pattern=UrlPattern{inclusions=[/api/system/migrate_db.*, ...], exclusions=[/api/components/update_key, ...]}]
+2026.03.12 07:24:06 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.NoCacheFilter@1d4cc7 [pattern=UrlPattern{inclusions=[/api/v2/*], exclusions=[]}]
+2026.03.12 07:24:10 INFO  web[][o.s.s.p.DetectPluginChange] Detect plugin changes
+2026.03.12 07:24:18 INFO  web[][o.s.s.p.DetectPluginChange] No plugin change detected
+2026.03.12 07:24:24 INFO  web[][o.s.s.s.PropertiesDBCleaner] Clean up properties from db
+2026.03.12 07:29:38 INFO  web[][o.h.v.i.util.Version] HV000001: Hibernate Validator 9.1.0.Final
+2026.03.12 07:34:10 WARN  web[][c.z.h.p.HikariPool] HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m35s735ms76µs525ns).
+2026.03.12 07:34:15 INFO  web[][o.s.s.s.LogServerId] Server ID: 74C15348-AZzDfltj02Or3HrAE0iS
+2026.03.12 07:34:16 INFO  web[][o.o.c.c.InitializationService] Initializing OpenSAML using the Java Services API
+2026.03.12 07:34:22 INFO  web[][o.o.x.a.AlgorithmRegistry] Algorithm failed runtime support check, will not be usable: http://www.w3.org/2001/04/xmlenc#ripemd160
+2026.03.12 07:34:22 INFO  web[][o.o.x.a.AlgorithmRegistry] Algorithm failed runtime support check, will not be usable: http://www.w3.org/2001/04/xmldsig-more#hmac-ripemd160
+2026.03.12 07:34:22 INFO  web[][o.o.x.a.AlgorithmRegistry] Algorithm failed runtime support check, will not be usable: http://www.w3.org/2001/04/xmldsig-more#rsa-ripemd160
+2026.03.12 07:34:24 WARN  web[][o.s.s.a.LogOAuthWarning] For security reasons, OAuth authentication should use HTTPS. You should set the property 'Administration > Configuration > Server base URL' to an HTTPS URL.
+2026.03.12 07:34:24 INFO  web[][o.s.s.p.UpdateCenterClient] Update center: https://downloads.sonarsource.com/sonarqube/update/update-center.properties
+2026.03.12 07:34:27 INFO  web[][o.s.s.n.NotificationDaemon] Notification service started (delay 60 sec.)
+2026.03.12 07:34:27 INFO  web[][o.s.s.a.p.ExpiredSessionsCleaner] Purge of expired session tokens has removed 0 elements
+2026.03.12 07:34:27 INFO  web[][o.s.s.a.p.ExpiredSessionsCleaner] Purge of expired SAML message ids has removed 0 elements
+2026.03.12 07:34:27 INFO  web[][o.s.t.TelemetryDaemon] Sharing of SonarQube statistics is enabled.
+2026.03.12 07:34:31 INFO  web[][o.s.s.s.RegisterPermissionTemplates] Register permission templates
+2026.03.12 07:34:31 INFO  web[][o.s.s.s.RenameDeprecatedPropertyKeys] Rename deprecated property keys
+2026.03.12 07:34:31 INFO  web[][o.s.s.s.RegisterPlugins] Register plugins
+2026.03.12 07:34:31 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.SonarQubeIdeConnectionFilter@5635155f [pattern=UrlPattern{inclusions=[/api/*], exclusions=[/api/v2/*]}]
+2026.03.12 07:34:31 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.WebServiceFilter@1b3be8f3 [pattern=UrlPattern{inclusions=[/api/issues/delete_comment.*, ...], exclusions=[/api/authentication/login.*, ...]}]
+2026.03.12 07:34:31 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.NoCacheFilter@61bd2895 [pattern=UrlPattern{inclusions=[/api/v2/*], exclusions=[]}]
+2026.03.12 07:34:31 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.WebServiceReroutingFilter@a90f86f [pattern=UrlPattern{inclusions=[/api/components/update_key, ...], exclusions=[]}]
+2026.03.12 07:34:31 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.DefaultAdminCredentialsVerifierFilter@74718b8f [pattern=UrlPattern{inclusions=[/*], exclusions=[*.css, ...]}]
+2026.03.12 07:34:31 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.InitFilter@30498982 [pattern=UrlPattern{inclusions=[/sessions/init/*], exclusions=[]}]
+2026.03.12 07:34:31 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.SamlValidationRedirectionFilter@3838f69e [pattern=UrlPattern{inclusions=[/oauth2/callback/saml], exclusions=[]}]
+2026.03.12 07:34:31 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.OAuth2CallbackFilter@35e63276 [pattern=UrlPattern{inclusions=[/oauth2/callback/*], exclusions=[]}]
+2026.03.12 07:34:31 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.ResetPasswordFilter@4d33eab6 [pattern=UrlPattern{inclusions=[/*], exclusions=[*.css, ...]}]
+2026.03.12 07:34:31 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.ws.LoginAction@3e8f1171 [pattern=UrlPattern{inclusions=[/api/authentication/login], exclusions=[]}]
+2026.03.12 07:34:31 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.ws.LogoutAction@47e16fb1 [pattern=UrlPattern{inclusions=[/api/authentication/logout], exclusions=[]}]
+2026.03.12 07:34:31 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.ws.ValidateAction@1854339f [pattern=UrlPattern{inclusions=[/api/authentication/validate], exclusions=[]}]
+2026.03.12 07:34:31 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.saml.ws.ValidationInitAction@703ca681 [pattern=UrlPattern{inclusions=[/saml/validation_init], exclusions=[]}]
+2026.03.12 07:34:31 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.saml.ws.ValidationAction@77dd187e [pattern=UrlPattern{inclusions=[/saml/validation], exclusions=[]}]
+2026.03.12 07:34:31 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.user.ws.ChangePasswordAction@314a6f0b [pattern=UrlPattern{inclusions=[/api/users/change_password], exclusions=[]}]
+2026.03.12 07:34:31 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.plugins.PluginsRiskConsentFilter@4eb9f3ba [pattern=UrlPattern{inclusions=[/*], exclusions=[*.css, ...]}]
+2026.03.12 07:34:31 INFO  web[][o.s.s.p.p.PlatformLevelStartup] Running Community Edition
+2026.03.12 07:34:32 INFO  web[][o.s.s.p.Platform] Web Server is operational
+2026.03.12 08:51:06 INFO  web[][o.s.p.ProcessEntryPoint] Starting Web Server
+2026.03.12 08:51:07 INFO  web[][o.s.s.a.TomcatHttpConnectorFactory] Starting Tomcat on port 9000
+2026.03.12 08:51:20 WARN  web[][o.a.c.c.StandardHost] appBase on host [localhost] is a parent folder of CATALINA_BASE, which is a bad idea
+2026.03.12 08:51:32 INFO  web[][o.s.s.p.LogServerVersion] SonarQube Server / 26.3.0.120487 / 358ce654b5db4f1b2459698408d9ef11738028b6
+2026.03.12 08:51:32 INFO  web[][o.s.d.DefaultDatabase] Create JDBC data source for jdbc:postgresql://sonar-db:5432/sonarqube
+2026.03.12 08:51:32 INFO  web[][c.z.h.HikariDataSource] HikariPool-1 - Starting...
+2026.03.12 08:51:35 INFO  web[][c.z.h.p.HikariPool] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@4f453e63
+2026.03.12 08:51:35 INFO  web[][c.z.h.HikariDataSource] HikariPool-1 - Start completed.
+2026.03.12 08:51:54 INFO  web[][o.s.s.p.ServerFileSystemImpl] SonarQube home: /opt/sonarqube
+2026.03.12 08:51:55 INFO  web[][o.s.s.u.SystemPasscodeImpl] System authentication by passcode is disabled
+2026.03.12 08:51:59 INFO  web[][o.s.s.p.ServerPluginManager] Deploy C# Code Quality and Security / 10.19.0.132793 / 0cda5ff30c75dfb5592de4e28477eb7b8cafdec0
+2026.03.12 08:51:59 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Clean as You Code / 2.6.0.3665 / 55c5ecf4a75806328950c2526ed2660a69e5376b
+2026.03.12 08:51:59 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Flex Code Quality and Security / 2.16.0.6009 / 0744c7c016f9a139d4440b200715bddef86da8d4
+2026.03.12 08:51:59 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Go Code Quality and Security / 1.33.0.5387 / 51480ad48b9197f7d397be98eb8ff6559fafc8bb
+2026.03.12 08:51:59 INFO  web[][o.s.s.p.ServerPluginManager] Deploy HTML Code Quality and Security / 3.24.0.7341 / a14e4c2e9307b6649ee4ed1dae05cf4a8dea1461
+2026.03.12 08:51:59 INFO  web[][o.s.s.p.ServerPluginManager] Deploy IaC Code Quality and Security / 2.6.1.19203 / null
+2026.03.12 08:51:59 INFO  web[][o.s.s.p.ServerPluginManager] Deploy JaCoCo / 1.4.0.4946 / 6f20b27e834345cfd11e45e0425ca4b791ac9749
+2026.03.12 08:51:59 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Java Advanced Code Quality Analyzer / 8.16.3.1589 / 5adbbee8f35af5b7671a7e04b7fe9682187ee7c6
+2026.03.12 08:51:59 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Java Code Quality and Security / 8.24.0.42567 / 9444b205639f9873645b17975648d824b1780fc7
+2026.03.12 08:51:59 INFO  web[][o.s.s.p.ServerPluginManager] Deploy JavaScript/TypeScript/CSS Code Quality and Security / 11.8.0.37897 / c22075fe2504fd2dcf76e69232fe1b55a8bd1542
+2026.03.12 08:51:59 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Kotlin Code Quality and Security / 3.4.0.8957 / 1283949fe4a89873c8414529bf4421403aa4bfeb
+2026.03.12 08:51:59 INFO  web[][o.s.s.p.ServerPluginManager] Deploy PHP Code Quality and Security / 3.54.0.15452 / null
+2026.03.12 08:51:59 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Python Code Quality and Security / 5.18.0.31561 / 8d44684a869ce9601dfe0f9fc03882af9f5536b7
+2026.03.12 08:51:59 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Ruby Code Quality and Security / 1.22.0.1992 / 0fc5990784a5d40863a40ce21cd4258a0c05e4a1
+2026.03.12 08:51:59 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Rust Code Quality and Security / 1.3.0.2446 / null
+2026.03.12 08:51:59 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Scala Code Quality and Security / 1.21.0.1997 / 1791ad800245ba133bce689b6650f95330c035eb
+2026.03.12 08:51:59 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Text Code Quality and Security / 2.41.0.10709 / null
+2026.03.12 08:51:59 INFO  web[][o.s.s.p.ServerPluginManager] Deploy VB.NET Code Quality and Security / 10.19.0.132793 / 0cda5ff30c75dfb5592de4e28477eb7b8cafdec0
+2026.03.12 08:51:59 INFO  web[][o.s.s.p.ServerPluginManager] Deploy XML Code Quality and Security / 2.16.0.7616 / 3a1ad4a42cbdde65f7943b28e4ff3b86a2033f50
+2026.03.12 08:52:20 INFO  web[][o.s.s.p.d.m.c.PostgresCharsetHandler] Verify that database charset supports UTF8
+2026.03.12 08:52:21 INFO  web[][o.s.s.e.EsClientProvider] Connected to local Elasticsearch: [http://localhost:9001]
+2026.03.12 08:52:26 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.WebServiceFilter@3313463c [pattern=UrlPattern{inclusions=[/api/system/migrate_db.*, ...], exclusions=[/api/components/update_key, ...]}]
+2026.03.12 08:52:26 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.NoCacheFilter@3a5b7d7e [pattern=UrlPattern{inclusions=[/api/v2/*], exclusions=[]}]
+2026.03.12 08:52:26 INFO  web[][o.s.s.p.DetectPluginChange] Detect plugin changes
+2026.03.12 08:52:26 INFO  web[][o.s.s.p.DetectPluginChange] No plugin change detected
+2026.03.12 08:52:27 INFO  web[][o.s.s.s.PropertiesDBCleaner] Clean up properties from db
+2026.03.12 08:52:41 INFO  web[][o.h.v.i.util.Version] HV000001: Hibernate Validator 9.1.0.Final
+2026.03.12 08:52:51 INFO  web[][o.s.s.s.LogServerId] Server ID: 74C15348-AZzDfltj02Or3HrAE0iS
+2026.03.12 08:52:52 INFO  web[][o.o.c.c.InitializationService] Initializing OpenSAML using the Java Services API
+2026.03.12 08:52:57 INFO  web[][o.o.x.a.AlgorithmRegistry] Algorithm failed runtime support check, will not be usable: http://www.w3.org/2001/04/xmlenc#ripemd160
+2026.03.12 08:52:57 INFO  web[][o.o.x.a.AlgorithmRegistry] Algorithm failed runtime support check, will not be usable: http://www.w3.org/2001/04/xmldsig-more#hmac-ripemd160
+2026.03.12 08:52:57 INFO  web[][o.o.x.a.AlgorithmRegistry] Algorithm failed runtime support check, will not be usable: http://www.w3.org/2001/04/xmldsig-more#rsa-ripemd160
+2026.03.12 08:53:00 WARN  web[][o.s.s.a.LogOAuthWarning] For security reasons, OAuth authentication should use HTTPS. You should set the property 'Administration > Configuration > Server base URL' to an HTTPS URL.
+2026.03.12 08:53:01 INFO  web[][o.s.s.p.UpdateCenterClient] Update center: https://downloads.sonarsource.com/sonarqube/update/update-center.properties
+2026.03.12 08:53:13 INFO  web[][o.s.s.a.p.ExpiredSessionsCleaner] Purge of expired session tokens has removed 0 elements
+2026.03.12 08:53:13 INFO  web[][o.s.s.a.p.ExpiredSessionsCleaner] Purge of expired SAML message ids has removed 0 elements
+2026.03.12 08:53:13 INFO  web[][o.s.s.n.NotificationDaemon] Notification service started (delay 60 sec.)
+2026.03.12 08:53:14 INFO  web[][o.s.t.TelemetryDaemon] Sharing of SonarQube statistics is enabled.
+2026.03.12 08:53:22 INFO  web[][o.s.s.s.RegisterPermissionTemplates] Register permission templates
+2026.03.12 08:53:22 INFO  web[][o.s.s.s.RenameDeprecatedPropertyKeys] Rename deprecated property keys
+2026.03.12 08:53:22 INFO  web[][o.s.s.s.RegisterPlugins] Register plugins
+2026.03.12 08:53:23 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.SonarQubeIdeConnectionFilter@2b63a347 [pattern=UrlPattern{inclusions=[/api/*], exclusions=[/api/v2/*]}]
+2026.03.12 08:53:23 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.WebServiceFilter@4a5463b4 [pattern=UrlPattern{inclusions=[/api/issues/delete_comment.*, ...], exclusions=[/api/authentication/login.*, ...]}]
+2026.03.12 08:53:23 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.NoCacheFilter@1ffb2400 [pattern=UrlPattern{inclusions=[/api/v2/*], exclusions=[]}]
+2026.03.12 08:53:23 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.WebServiceReroutingFilter@5426d43b [pattern=UrlPattern{inclusions=[/api/components/bulk_update_key, ...], exclusions=[]}]
+2026.03.12 08:53:23 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.DefaultAdminCredentialsVerifierFilter@62692c63 [pattern=UrlPattern{inclusions=[/*], exclusions=[*.css, ...]}]
+2026.03.12 08:53:23 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.InitFilter@bc9ba59 [pattern=UrlPattern{inclusions=[/sessions/init/*], exclusions=[]}]
+2026.03.12 08:53:23 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.SamlValidationRedirectionFilter@4dd44404 [pattern=UrlPattern{inclusions=[/oauth2/callback/saml], exclusions=[]}]
+2026.03.12 08:53:23 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.OAuth2CallbackFilter@2fb1d689 [pattern=UrlPattern{inclusions=[/oauth2/callback/*], exclusions=[]}]
+2026.03.12 08:53:23 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.ResetPasswordFilter@410ed28 [pattern=UrlPattern{inclusions=[/*], exclusions=[*.css, ...]}]
+2026.03.12 08:53:23 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.ws.LoginAction@4b00e72b [pattern=UrlPattern{inclusions=[/api/authentication/login], exclusions=[]}]
+2026.03.12 08:53:23 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.ws.LogoutAction@61097e2d [pattern=UrlPattern{inclusions=[/api/authentication/logout], exclusions=[]}]
+2026.03.12 08:53:23 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.ws.ValidateAction@7b730f6d [pattern=UrlPattern{inclusions=[/api/authentication/validate], exclusions=[]}]
+2026.03.12 08:53:23 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.saml.ws.ValidationInitAction@2a616d44 [pattern=UrlPattern{inclusions=[/saml/validation_init], exclusions=[]}]
+2026.03.12 08:53:23 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.saml.ws.ValidationAction@528d154f [pattern=UrlPattern{inclusions=[/saml/validation], exclusions=[]}]
+2026.03.12 08:53:23 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.user.ws.ChangePasswordAction@424d9481 [pattern=UrlPattern{inclusions=[/api/users/change_password], exclusions=[]}]
+2026.03.12 08:53:23 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.plugins.PluginsRiskConsentFilter@2dd61ca8 [pattern=UrlPattern{inclusions=[/*], exclusions=[*.css, ...]}]
+2026.03.12 08:53:24 INFO  web[][o.s.s.p.p.PlatformLevelStartup] Running Community Edition
+2026.03.12 08:53:28 INFO  web[][o.s.s.p.Platform] Web Server is operational
+2026.03.12 14:16:41 WARN  web[][c.z.h.p.HikariPool] HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m13s326ms713µs954ns).
+2026.03.12 14:30:21 WARN  web[][c.z.h.pool.PoolBase] HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@145cbc48 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+2026.03.12 14:32:59 INFO  web[][o.s.p.ProcessEntryPoint] Starting Web Server
+2026.03.12 14:33:00 INFO  web[][o.s.s.a.TomcatHttpConnectorFactory] Starting Tomcat on port 9000
+2026.03.12 14:33:02 WARN  web[][o.a.c.c.StandardHost] appBase on host [localhost] is a parent folder of CATALINA_BASE, which is a bad idea
+2026.03.12 14:33:07 INFO  web[][o.s.s.p.LogServerVersion] SonarQube Server / 26.3.0.120487 / 358ce654b5db4f1b2459698408d9ef11738028b6
+2026.03.12 14:33:07 INFO  web[][o.s.d.DefaultDatabase] Create JDBC data source for jdbc:postgresql://sonar-db:5432/sonarqube
+2026.03.12 14:33:07 INFO  web[][c.z.h.HikariDataSource] HikariPool-1 - Starting...
+2026.03.12 14:33:08 INFO  web[][c.z.h.p.HikariPool] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@4f453e63
+2026.03.12 14:33:08 INFO  web[][c.z.h.HikariDataSource] HikariPool-1 - Start completed.
+2026.03.12 14:33:16 INFO  web[][o.s.s.p.ServerFileSystemImpl] SonarQube home: /opt/sonarqube
+2026.03.12 14:33:16 INFO  web[][o.s.s.u.SystemPasscodeImpl] System authentication by passcode is disabled
+2026.03.12 14:33:18 INFO  web[][o.s.s.p.ServerPluginManager] Deploy C# Code Quality and Security / 10.19.0.132793 / 0cda5ff30c75dfb5592de4e28477eb7b8cafdec0
+2026.03.12 14:33:18 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Clean as You Code / 2.6.0.3665 / 55c5ecf4a75806328950c2526ed2660a69e5376b
+2026.03.12 14:33:18 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Flex Code Quality and Security / 2.16.0.6009 / 0744c7c016f9a139d4440b200715bddef86da8d4
+2026.03.12 14:33:18 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Go Code Quality and Security / 1.33.0.5387 / 51480ad48b9197f7d397be98eb8ff6559fafc8bb
+2026.03.12 14:33:18 INFO  web[][o.s.s.p.ServerPluginManager] Deploy HTML Code Quality and Security / 3.24.0.7341 / a14e4c2e9307b6649ee4ed1dae05cf4a8dea1461
+2026.03.12 14:33:18 INFO  web[][o.s.s.p.ServerPluginManager] Deploy IaC Code Quality and Security / 2.6.1.19203 / null
+2026.03.12 14:33:18 INFO  web[][o.s.s.p.ServerPluginManager] Deploy JaCoCo / 1.4.0.4946 / 6f20b27e834345cfd11e45e0425ca4b791ac9749
+2026.03.12 14:33:18 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Java Advanced Code Quality Analyzer / 8.16.3.1589 / 5adbbee8f35af5b7671a7e04b7fe9682187ee7c6
+2026.03.12 14:33:18 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Java Code Quality and Security / 8.24.0.42567 / 9444b205639f9873645b17975648d824b1780fc7
+2026.03.12 14:33:18 INFO  web[][o.s.s.p.ServerPluginManager] Deploy JavaScript/TypeScript/CSS Code Quality and Security / 11.8.0.37897 / c22075fe2504fd2dcf76e69232fe1b55a8bd1542
+2026.03.12 14:33:18 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Kotlin Code Quality and Security / 3.4.0.8957 / 1283949fe4a89873c8414529bf4421403aa4bfeb
+2026.03.12 14:33:18 INFO  web[][o.s.s.p.ServerPluginManager] Deploy PHP Code Quality and Security / 3.54.0.15452 / null
+2026.03.12 14:33:18 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Python Code Quality and Security / 5.18.0.31561 / 8d44684a869ce9601dfe0f9fc03882af9f5536b7
+2026.03.12 14:33:18 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Ruby Code Quality and Security / 1.22.0.1992 / 0fc5990784a5d40863a40ce21cd4258a0c05e4a1
+2026.03.12 14:33:18 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Rust Code Quality and Security / 1.3.0.2446 / null
+2026.03.12 14:33:18 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Scala Code Quality and Security / 1.21.0.1997 / 1791ad800245ba133bce689b6650f95330c035eb
+2026.03.12 14:33:18 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Text Code Quality and Security / 2.41.0.10709 / null
+2026.03.12 14:33:18 INFO  web[][o.s.s.p.ServerPluginManager] Deploy VB.NET Code Quality and Security / 10.19.0.132793 / 0cda5ff30c75dfb5592de4e28477eb7b8cafdec0
+2026.03.12 14:33:18 INFO  web[][o.s.s.p.ServerPluginManager] Deploy XML Code Quality and Security / 2.16.0.7616 / 3a1ad4a42cbdde65f7943b28e4ff3b86a2033f50
+2026.03.12 14:33:31 INFO  web[][o.s.s.p.d.m.c.PostgresCharsetHandler] Verify that database charset supports UTF8
+2026.03.12 14:33:33 INFO  web[][o.s.s.e.EsClientProvider] Connected to local Elasticsearch: [http://localhost:9001]
+2026.03.12 14:33:42 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.WebServiceFilter@3313463c [pattern=UrlPattern{inclusions=[/api/system/migrate_db.*, ...], exclusions=[/api/components/update_key, ...]}]
+2026.03.12 14:33:42 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.NoCacheFilter@3a5b7d7e [pattern=UrlPattern{inclusions=[/api/v2/*], exclusions=[]}]
+2026.03.12 14:33:43 INFO  web[][o.s.s.p.DetectPluginChange] Detect plugin changes
+2026.03.12 14:33:44 INFO  web[][o.s.s.p.DetectPluginChange] No plugin change detected
+2026.03.12 14:33:44 INFO  web[][o.s.s.s.PropertiesDBCleaner] Clean up properties from db
+2026.03.12 14:34:01 INFO  web[][o.h.v.i.util.Version] HV000001: Hibernate Validator 9.1.0.Final
+2026.03.12 14:34:10 INFO  web[][o.s.s.s.LogServerId] Server ID: 74C15348-AZzDfltj02Or3HrAE0iS
+2026.03.12 14:34:11 INFO  web[][o.o.c.c.InitializationService] Initializing OpenSAML using the Java Services API
+2026.03.12 14:34:16 INFO  web[][o.o.x.a.AlgorithmRegistry] Algorithm failed runtime support check, will not be usable: http://www.w3.org/2001/04/xmlenc#ripemd160
+2026.03.12 14:34:16 INFO  web[][o.o.x.a.AlgorithmRegistry] Algorithm failed runtime support check, will not be usable: http://www.w3.org/2001/04/xmldsig-more#hmac-ripemd160
+2026.03.12 14:34:16 INFO  web[][o.o.x.a.AlgorithmRegistry] Algorithm failed runtime support check, will not be usable: http://www.w3.org/2001/04/xmldsig-more#rsa-ripemd160
+2026.03.12 14:34:19 WARN  web[][o.s.s.a.LogOAuthWarning] For security reasons, OAuth authentication should use HTTPS. You should set the property 'Administration > Configuration > Server base URL' to an HTTPS URL.
+2026.03.12 14:34:19 INFO  web[][o.s.s.p.UpdateCenterClient] Update center: https://downloads.sonarsource.com/sonarqube/update/update-center.properties
+2026.03.12 14:34:29 INFO  web[][o.s.s.n.NotificationDaemon] Notification service started (delay 60 sec.)
+2026.03.12 14:34:29 INFO  web[][o.s.s.a.p.ExpiredSessionsCleaner] Purge of expired session tokens has removed 2 elements
+2026.03.12 14:34:29 INFO  web[][o.s.s.a.p.ExpiredSessionsCleaner] Purge of expired SAML message ids has removed 0 elements
+2026.03.12 14:34:30 INFO  web[][o.s.t.TelemetryDaemon] Sharing of SonarQube statistics is enabled.
+2026.03.12 14:34:38 INFO  web[][o.s.s.s.RegisterPermissionTemplates] Register permission templates
+2026.03.12 14:34:38 INFO  web[][o.s.s.s.RenameDeprecatedPropertyKeys] Rename deprecated property keys
+2026.03.12 14:34:39 INFO  web[][o.s.s.s.RegisterPlugins] Register plugins
+2026.03.12 14:34:39 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.SonarQubeIdeConnectionFilter@7b979392 [pattern=UrlPattern{inclusions=[/api/*], exclusions=[/api/v2/*]}]
+2026.03.12 14:34:39 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.WebServiceFilter@2f093072 [pattern=UrlPattern{inclusions=[/api/issues/delete_comment.*, ...], exclusions=[/api/authentication/login.*, ...]}]
+2026.03.12 14:34:39 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.NoCacheFilter@6c39caf5 [pattern=UrlPattern{inclusions=[/api/v2/*], exclusions=[]}]
+2026.03.12 14:34:39 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.WebServiceReroutingFilter@7744ad22 [pattern=UrlPattern{inclusions=[/api/components/update_key, ...], exclusions=[]}]
+2026.03.12 14:34:39 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.DefaultAdminCredentialsVerifierFilter@3088ab5b [pattern=UrlPattern{inclusions=[/*], exclusions=[*.css, ...]}]
+2026.03.12 14:34:39 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.InitFilter@56649798 [pattern=UrlPattern{inclusions=[/sessions/init/*], exclusions=[]}]
+2026.03.12 14:34:39 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.SamlValidationRedirectionFilter@742881c3 [pattern=UrlPattern{inclusions=[/oauth2/callback/saml], exclusions=[]}]
+2026.03.12 14:34:39 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.OAuth2CallbackFilter@26570fd9 [pattern=UrlPattern{inclusions=[/oauth2/callback/*], exclusions=[]}]
+2026.03.12 14:34:39 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.ResetPasswordFilter@5370ba3b [pattern=UrlPattern{inclusions=[/*], exclusions=[*.css, ...]}]
+2026.03.12 14:34:39 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.ws.LoginAction@54c7420d [pattern=UrlPattern{inclusions=[/api/authentication/login], exclusions=[]}]
+2026.03.12 14:34:39 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.ws.LogoutAction@2dd2f31 [pattern=UrlPattern{inclusions=[/api/authentication/logout], exclusions=[]}]
+2026.03.12 14:34:39 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.ws.ValidateAction@64f845fc [pattern=UrlPattern{inclusions=[/api/authentication/validate], exclusions=[]}]
+2026.03.12 14:34:39 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.saml.ws.ValidationInitAction@5aefce1c [pattern=UrlPattern{inclusions=[/saml/validation_init], exclusions=[]}]
+2026.03.12 14:34:39 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.saml.ws.ValidationAction@73a48191 [pattern=UrlPattern{inclusions=[/saml/validation], exclusions=[]}]
+2026.03.12 14:34:39 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.user.ws.ChangePasswordAction@215a3f9a [pattern=UrlPattern{inclusions=[/api/users/change_password], exclusions=[]}]
+2026.03.12 14:34:39 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.plugins.PluginsRiskConsentFilter@11cc94eb [pattern=UrlPattern{inclusions=[/*], exclusions=[*.css, ...]}]
+2026.03.12 14:34:40 INFO  web[][o.s.s.p.p.PlatformLevelStartup] Running Community Edition
+2026.03.12 14:34:45 INFO  web[][o.s.s.p.Platform] Web Server is operational
+2026.03.12 14:52:07 INFO  web[][o.s.p.ProcessEntryPoint] Starting Web Server
+2026.03.12 14:52:08 INFO  web[][o.s.s.a.TomcatHttpConnectorFactory] Starting Tomcat on port 9000
+2026.03.12 14:52:14 WARN  web[][o.a.c.c.StandardHost] appBase on host [localhost] is a parent folder of CATALINA_BASE, which is a bad idea
+2026.03.12 14:52:23 INFO  web[][o.s.s.p.LogServerVersion] SonarQube Server / 26.3.0.120487 / 358ce654b5db4f1b2459698408d9ef11738028b6
+2026.03.12 14:52:23 INFO  web[][o.s.d.DefaultDatabase] Create JDBC data source for jdbc:postgresql://sonar-db:5432/sonarqube
+2026.03.12 14:52:23 INFO  web[][c.z.h.HikariDataSource] HikariPool-1 - Starting...
+2026.03.12 14:52:25 INFO  web[][c.z.h.p.HikariPool] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@4f453e63
+2026.03.12 14:52:25 INFO  web[][c.z.h.HikariDataSource] HikariPool-1 - Start completed.
+2026.03.12 14:53:01 INFO  web[][o.s.s.p.ServerFileSystemImpl] SonarQube home: /opt/sonarqube
+2026.03.12 14:53:01 INFO  web[][o.s.s.u.SystemPasscodeImpl] System authentication by passcode is disabled
+2026.03.12 14:53:09 INFO  web[][o.s.s.p.ServerPluginManager] Deploy C# Code Quality and Security / 10.19.0.132793 / 0cda5ff30c75dfb5592de4e28477eb7b8cafdec0
+2026.03.12 14:53:09 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Clean as You Code / 2.6.0.3665 / 55c5ecf4a75806328950c2526ed2660a69e5376b
+2026.03.12 14:53:09 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Flex Code Quality and Security / 2.16.0.6009 / 0744c7c016f9a139d4440b200715bddef86da8d4
+2026.03.12 14:53:09 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Go Code Quality and Security / 1.33.0.5387 / 51480ad48b9197f7d397be98eb8ff6559fafc8bb
+2026.03.12 14:53:09 INFO  web[][o.s.s.p.ServerPluginManager] Deploy HTML Code Quality and Security / 3.24.0.7341 / a14e4c2e9307b6649ee4ed1dae05cf4a8dea1461
+2026.03.12 14:53:09 INFO  web[][o.s.s.p.ServerPluginManager] Deploy IaC Code Quality and Security / 2.6.1.19203 / null
+2026.03.12 14:53:09 INFO  web[][o.s.s.p.ServerPluginManager] Deploy JaCoCo / 1.4.0.4946 / 6f20b27e834345cfd11e45e0425ca4b791ac9749
+2026.03.12 14:53:09 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Java Advanced Code Quality Analyzer / 8.16.3.1589 / 5adbbee8f35af5b7671a7e04b7fe9682187ee7c6
+2026.03.12 14:53:09 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Java Code Quality and Security / 8.24.0.42567 / 9444b205639f9873645b17975648d824b1780fc7
+2026.03.12 14:53:09 INFO  web[][o.s.s.p.ServerPluginManager] Deploy JavaScript/TypeScript/CSS Code Quality and Security / 11.8.0.37897 / c22075fe2504fd2dcf76e69232fe1b55a8bd1542
+2026.03.12 14:53:09 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Kotlin Code Quality and Security / 3.4.0.8957 / 1283949fe4a89873c8414529bf4421403aa4bfeb
+2026.03.12 14:53:09 INFO  web[][o.s.s.p.ServerPluginManager] Deploy PHP Code Quality and Security / 3.54.0.15452 / null
+2026.03.12 14:53:09 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Python Code Quality and Security / 5.18.0.31561 / 8d44684a869ce9601dfe0f9fc03882af9f5536b7
+2026.03.12 14:53:09 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Ruby Code Quality and Security / 1.22.0.1992 / 0fc5990784a5d40863a40ce21cd4258a0c05e4a1
+2026.03.12 14:53:09 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Rust Code Quality and Security / 1.3.0.2446 / null
+2026.03.12 14:53:09 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Scala Code Quality and Security / 1.21.0.1997 / 1791ad800245ba133bce689b6650f95330c035eb
+2026.03.12 14:53:09 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Text Code Quality and Security / 2.41.0.10709 / null
+2026.03.12 14:53:09 INFO  web[][o.s.s.p.ServerPluginManager] Deploy VB.NET Code Quality and Security / 10.19.0.132793 / 0cda5ff30c75dfb5592de4e28477eb7b8cafdec0
+2026.03.12 14:53:09 INFO  web[][o.s.s.p.ServerPluginManager] Deploy XML Code Quality and Security / 2.16.0.7616 / 3a1ad4a42cbdde65f7943b28e4ff3b86a2033f50
+2026.03.12 14:53:38 INFO  web[][o.s.s.p.d.m.c.PostgresCharsetHandler] Verify that database charset supports UTF8
+2026.03.12 14:53:42 INFO  web[][o.s.s.e.EsClientProvider] Connected to local Elasticsearch: [http://localhost:9001]
+2026.03.12 14:53:51 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.WebServiceFilter@3313463c [pattern=UrlPattern{inclusions=[/api/system/migrate_db.*, ...], exclusions=[/api/components/update_key, ...]}]
+2026.03.12 14:53:51 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.NoCacheFilter@3a5b7d7e [pattern=UrlPattern{inclusions=[/api/v2/*], exclusions=[]}]
+2026.03.12 14:53:51 INFO  web[][o.s.s.p.DetectPluginChange] Detect plugin changes
+2026.03.12 14:53:51 INFO  web[][o.s.s.p.DetectPluginChange] No plugin change detected
+2026.03.12 14:53:52 INFO  web[][o.s.s.s.PropertiesDBCleaner] Clean up properties from db
+2026.03.12 14:54:07 INFO  web[][o.h.v.i.util.Version] HV000001: Hibernate Validator 9.1.0.Final
+2026.03.12 14:54:20 INFO  web[][o.s.s.s.LogServerId] Server ID: 74C15348-AZzDfltj02Or3HrAE0iS
+2026.03.12 14:54:23 INFO  web[][o.o.c.c.InitializationService] Initializing OpenSAML using the Java Services API
+2026.03.12 14:54:32 INFO  web[][o.o.x.a.AlgorithmRegistry] Algorithm failed runtime support check, will not be usable: http://www.w3.org/2001/04/xmlenc#ripemd160
+2026.03.12 14:54:32 INFO  web[][o.o.x.a.AlgorithmRegistry] Algorithm failed runtime support check, will not be usable: http://www.w3.org/2001/04/xmldsig-more#hmac-ripemd160
+2026.03.12 14:54:32 INFO  web[][o.o.x.a.AlgorithmRegistry] Algorithm failed runtime support check, will not be usable: http://www.w3.org/2001/04/xmldsig-more#rsa-ripemd160
+2026.03.12 14:54:35 WARN  web[][o.s.s.a.LogOAuthWarning] For security reasons, OAuth authentication should use HTTPS. You should set the property 'Administration > Configuration > Server base URL' to an HTTPS URL.
+2026.03.12 14:54:35 INFO  web[][o.s.s.p.UpdateCenterClient] Update center: https://downloads.sonarsource.com/sonarqube/update/update-center.properties
+2026.03.12 14:54:47 INFO  web[][o.s.s.n.NotificationDaemon] Notification service started (delay 60 sec.)
+2026.03.12 14:54:47 INFO  web[][o.s.s.a.p.ExpiredSessionsCleaner] Purge of expired session tokens has removed 0 elements
+2026.03.12 14:54:47 INFO  web[][o.s.s.a.p.ExpiredSessionsCleaner] Purge of expired SAML message ids has removed 0 elements
+2026.03.12 14:54:47 INFO  web[][o.s.t.TelemetryDaemon] Sharing of SonarQube statistics is enabled.
+2026.03.12 14:54:54 INFO  web[][o.s.s.s.RegisterPermissionTemplates] Register permission templates
+2026.03.12 14:54:54 INFO  web[][o.s.s.s.RenameDeprecatedPropertyKeys] Rename deprecated property keys
+2026.03.12 14:54:54 INFO  web[][o.s.s.s.RegisterPlugins] Register plugins
+2026.03.12 14:54:54 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.SonarQubeIdeConnectionFilter@1bfc66d1 [pattern=UrlPattern{inclusions=[/api/*], exclusions=[/api/v2/*]}]
+2026.03.12 14:54:54 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.WebServiceFilter@2de91cdc [pattern=UrlPattern{inclusions=[/api/issues/delete_comment.*, ...], exclusions=[/api/authentication/login.*, ...]}]
+2026.03.12 14:54:54 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.NoCacheFilter@242cfc7b [pattern=UrlPattern{inclusions=[/api/v2/*], exclusions=[]}]
+2026.03.12 14:54:54 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.WebServiceReroutingFilter@3ef27491 [pattern=UrlPattern{inclusions=[/api/components/bulk_update_key, ...], exclusions=[]}]
+2026.03.12 14:54:54 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.DefaultAdminCredentialsVerifierFilter@46c04770 [pattern=UrlPattern{inclusions=[/*], exclusions=[*.css, ...]}]
+2026.03.12 14:54:54 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.InitFilter@232abc88 [pattern=UrlPattern{inclusions=[/sessions/init/*], exclusions=[]}]
+2026.03.12 14:54:54 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.SamlValidationRedirectionFilter@602643b2 [pattern=UrlPattern{inclusions=[/oauth2/callback/saml], exclusions=[]}]
+2026.03.12 14:54:54 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.OAuth2CallbackFilter@4d5de5db [pattern=UrlPattern{inclusions=[/oauth2/callback/*], exclusions=[]}]
+2026.03.12 14:54:54 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.ResetPasswordFilter@9e2d0c7 [pattern=UrlPattern{inclusions=[/*], exclusions=[*.css, ...]}]
+2026.03.12 14:54:54 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.ws.LoginAction@6caf25ba [pattern=UrlPattern{inclusions=[/api/authentication/login], exclusions=[]}]
+2026.03.12 14:54:54 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.ws.LogoutAction@4458ad65 [pattern=UrlPattern{inclusions=[/api/authentication/logout], exclusions=[]}]
+2026.03.12 14:54:54 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.ws.ValidateAction@69f878d [pattern=UrlPattern{inclusions=[/api/authentication/validate], exclusions=[]}]
+2026.03.12 14:54:54 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.saml.ws.ValidationInitAction@76d1fb63 [pattern=UrlPattern{inclusions=[/saml/validation_init], exclusions=[]}]
+2026.03.12 14:54:54 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.saml.ws.ValidationAction@7a144e26 [pattern=UrlPattern{inclusions=[/saml/validation], exclusions=[]}]
+2026.03.12 14:54:54 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.user.ws.ChangePasswordAction@7fdae38f [pattern=UrlPattern{inclusions=[/api/users/change_password], exclusions=[]}]
+2026.03.12 14:54:54 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.plugins.PluginsRiskConsentFilter@2db31415 [pattern=UrlPattern{inclusions=[/*], exclusions=[*.css, ...]}]
+2026.03.12 14:54:54 INFO  web[][o.s.s.p.p.PlatformLevelStartup] Running Community Edition
+2026.03.12 14:54:55 INFO  web[][o.s.s.p.Platform] Web Server is operational
+2026.03.12 15:06:05 INFO  web[][o.s.p.ProcessEntryPoint] Starting Web Server
+2026.03.12 15:06:06 INFO  web[][o.s.s.a.TomcatHttpConnectorFactory] Starting Tomcat on port 9000
+2026.03.12 15:06:10 WARN  web[][o.a.c.c.StandardHost] appBase on host [localhost] is a parent folder of CATALINA_BASE, which is a bad idea
+2026.03.12 15:06:20 INFO  web[][o.s.s.p.LogServerVersion] SonarQube Server / 26.3.0.120487 / 358ce654b5db4f1b2459698408d9ef11738028b6
+2026.03.12 15:06:21 INFO  web[][o.s.d.DefaultDatabase] Create JDBC data source for jdbc:postgresql://sonar-db:5432/sonarqube
+2026.03.12 15:06:21 INFO  web[][c.z.h.HikariDataSource] HikariPool-1 - Starting...
+2026.03.12 15:06:24 INFO  web[][c.z.h.p.HikariPool] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@2f98635e
+2026.03.12 15:06:24 INFO  web[][c.z.h.HikariDataSource] HikariPool-1 - Start completed.
+2026.03.12 15:06:47 INFO  web[][o.s.s.p.ServerFileSystemImpl] SonarQube home: /opt/sonarqube
+2026.03.12 15:06:47 INFO  web[][o.s.s.u.SystemPasscodeImpl] System authentication by passcode is disabled
+2026.03.12 15:06:54 INFO  web[][o.s.s.p.ServerPluginManager] Deploy C# Code Quality and Security / 10.19.0.132793 / 0cda5ff30c75dfb5592de4e28477eb7b8cafdec0
+2026.03.12 15:06:54 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Clean as You Code / 2.6.0.3665 / 55c5ecf4a75806328950c2526ed2660a69e5376b
+2026.03.12 15:06:54 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Flex Code Quality and Security / 2.16.0.6009 / 0744c7c016f9a139d4440b200715bddef86da8d4
+2026.03.12 15:06:54 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Go Code Quality and Security / 1.33.0.5387 / 51480ad48b9197f7d397be98eb8ff6559fafc8bb
+2026.03.12 15:06:54 INFO  web[][o.s.s.p.ServerPluginManager] Deploy HTML Code Quality and Security / 3.24.0.7341 / a14e4c2e9307b6649ee4ed1dae05cf4a8dea1461
+2026.03.12 15:06:54 INFO  web[][o.s.s.p.ServerPluginManager] Deploy IaC Code Quality and Security / 2.6.1.19203 / null
+2026.03.12 15:06:54 INFO  web[][o.s.s.p.ServerPluginManager] Deploy JaCoCo / 1.4.0.4946 / 6f20b27e834345cfd11e45e0425ca4b791ac9749
+2026.03.12 15:06:54 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Java Advanced Code Quality Analyzer / 8.16.3.1589 / 5adbbee8f35af5b7671a7e04b7fe9682187ee7c6
+2026.03.12 15:06:54 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Java Code Quality and Security / 8.24.0.42567 / 9444b205639f9873645b17975648d824b1780fc7
+2026.03.12 15:06:54 INFO  web[][o.s.s.p.ServerPluginManager] Deploy JavaScript/TypeScript/CSS Code Quality and Security / 11.8.0.37897 / c22075fe2504fd2dcf76e69232fe1b55a8bd1542
+2026.03.12 15:06:54 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Kotlin Code Quality and Security / 3.4.0.8957 / 1283949fe4a89873c8414529bf4421403aa4bfeb
+2026.03.12 15:06:54 INFO  web[][o.s.s.p.ServerPluginManager] Deploy PHP Code Quality and Security / 3.54.0.15452 / null
+2026.03.12 15:06:54 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Python Code Quality and Security / 5.18.0.31561 / 8d44684a869ce9601dfe0f9fc03882af9f5536b7
+2026.03.12 15:06:54 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Ruby Code Quality and Security / 1.22.0.1992 / 0fc5990784a5d40863a40ce21cd4258a0c05e4a1
+2026.03.12 15:06:54 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Rust Code Quality and Security / 1.3.0.2446 / null
+2026.03.12 15:06:54 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Scala Code Quality and Security / 1.21.0.1997 / 1791ad800245ba133bce689b6650f95330c035eb
+2026.03.12 15:06:54 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Text Code Quality and Security / 2.41.0.10709 / null
+2026.03.12 15:06:54 INFO  web[][o.s.s.p.ServerPluginManager] Deploy VB.NET Code Quality and Security / 10.19.0.132793 / 0cda5ff30c75dfb5592de4e28477eb7b8cafdec0
+2026.03.12 15:06:54 INFO  web[][o.s.s.p.ServerPluginManager] Deploy XML Code Quality and Security / 2.16.0.7616 / 3a1ad4a42cbdde65f7943b28e4ff3b86a2033f50
+2026.03.12 15:07:17 INFO  web[][o.s.s.p.d.m.c.PostgresCharsetHandler] Verify that database charset supports UTF8
+2026.03.12 15:07:21 INFO  web[][o.s.s.e.EsClientProvider] Connected to local Elasticsearch: [http://localhost:9001]
+2026.03.12 15:07:26 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.WebServiceFilter@3a5b7d7e [pattern=UrlPattern{inclusions=[/api/system/migrate_db.*, ...], exclusions=[/api/components/update_key, ...]}]
+2026.03.12 15:07:26 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.NoCacheFilter@5885e231 [pattern=UrlPattern{inclusions=[/api/v2/*], exclusions=[]}]
+2026.03.12 15:07:27 INFO  web[][o.s.s.p.DetectPluginChange] Detect plugin changes
+2026.03.12 15:07:27 INFO  web[][o.s.s.p.DetectPluginChange] No plugin change detected
+2026.03.12 15:07:27 INFO  web[][o.s.s.s.PropertiesDBCleaner] Clean up properties from db
+2026.03.12 15:07:39 INFO  web[][o.h.v.i.util.Version] HV000001: Hibernate Validator 9.1.0.Final
+2026.03.12 15:07:48 INFO  web[][o.s.s.s.LogServerId] Server ID: 74C15348-AZzDfltj02Or3HrAE0iS
+2026.03.12 15:07:50 INFO  web[][o.o.c.c.InitializationService] Initializing OpenSAML using the Java Services API
+2026.03.12 15:07:56 INFO  web[][o.o.x.a.AlgorithmRegistry] Algorithm failed runtime support check, will not be usable: http://www.w3.org/2001/04/xmlenc#ripemd160
+2026.03.12 15:07:56 INFO  web[][o.o.x.a.AlgorithmRegistry] Algorithm failed runtime support check, will not be usable: http://www.w3.org/2001/04/xmldsig-more#hmac-ripemd160
+2026.03.12 15:07:56 INFO  web[][o.o.x.a.AlgorithmRegistry] Algorithm failed runtime support check, will not be usable: http://www.w3.org/2001/04/xmldsig-more#rsa-ripemd160
+2026.03.12 15:07:59 WARN  web[][o.s.s.a.LogOAuthWarning] For security reasons, OAuth authentication should use HTTPS. You should set the property 'Administration > Configuration > Server base URL' to an HTTPS URL.
+2026.03.12 15:07:59 INFO  web[][o.s.s.p.UpdateCenterClient] Update center: https://downloads.sonarsource.com/sonarqube/update/update-center.properties
+2026.03.12 15:08:16 INFO  web[][o.s.s.a.p.ExpiredSessionsCleaner] Purge of expired session tokens has removed 0 elements
+2026.03.12 15:08:16 INFO  web[][o.s.s.a.p.ExpiredSessionsCleaner] Purge of expired SAML message ids has removed 0 elements
+2026.03.12 15:08:16 INFO  web[][o.s.s.n.NotificationDaemon] Notification service started (delay 60 sec.)
+2026.03.12 15:08:18 INFO  web[][o.s.t.TelemetryDaemon] Sharing of SonarQube statistics is enabled.
+2026.03.12 15:08:33 INFO  web[][o.s.s.s.RegisterPermissionTemplates] Register permission templates
+2026.03.12 15:08:33 INFO  web[][o.s.s.s.RenameDeprecatedPropertyKeys] Rename deprecated property keys
+2026.03.12 15:08:34 INFO  web[][o.s.s.s.RegisterPlugins] Register plugins
+2026.03.12 15:08:34 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.SonarQubeIdeConnectionFilter@f0ec9c4 [pattern=UrlPattern{inclusions=[/api/*], exclusions=[/api/v2/*]}]
+2026.03.12 15:08:34 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.WebServiceFilter@30f6da1 [pattern=UrlPattern{inclusions=[/api/issues/delete_comment.*, ...], exclusions=[/api/authentication/login.*, ...]}]
+2026.03.12 15:08:34 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.NoCacheFilter@5a679a76 [pattern=UrlPattern{inclusions=[/api/v2/*], exclusions=[]}]
+2026.03.12 15:08:34 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.WebServiceReroutingFilter@3f4d2c03 [pattern=UrlPattern{inclusions=[/api/components/bulk_update_key, ...], exclusions=[]}]
+2026.03.12 15:08:34 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.DefaultAdminCredentialsVerifierFilter@467482c7 [pattern=UrlPattern{inclusions=[/*], exclusions=[*.css, ...]}]
+2026.03.12 15:08:34 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.InitFilter@3e6e8dcd [pattern=UrlPattern{inclusions=[/sessions/init/*], exclusions=[]}]
+2026.03.12 15:08:34 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.SamlValidationRedirectionFilter@58bc145c [pattern=UrlPattern{inclusions=[/oauth2/callback/saml], exclusions=[]}]
+2026.03.12 15:08:34 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.OAuth2CallbackFilter@ec7067c [pattern=UrlPattern{inclusions=[/oauth2/callback/*], exclusions=[]}]
+2026.03.12 15:08:34 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.ResetPasswordFilter@6c47dfd9 [pattern=UrlPattern{inclusions=[/*], exclusions=[*.css, ...]}]
+2026.03.12 15:08:34 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.ws.LoginAction@3cf56dca [pattern=UrlPattern{inclusions=[/api/authentication/login], exclusions=[]}]
+2026.03.12 15:08:34 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.ws.LogoutAction@69d6fd9a [pattern=UrlPattern{inclusions=[/api/authentication/logout], exclusions=[]}]
+2026.03.12 15:08:34 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.ws.ValidateAction@4c84534e [pattern=UrlPattern{inclusions=[/api/authentication/validate], exclusions=[]}]
+2026.03.12 15:08:34 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.saml.ws.ValidationInitAction@6f34e15d [pattern=UrlPattern{inclusions=[/saml/validation_init], exclusions=[]}]
+2026.03.12 15:08:34 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.saml.ws.ValidationAction@22e296a2 [pattern=UrlPattern{inclusions=[/saml/validation], exclusions=[]}]
+2026.03.12 15:08:34 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.user.ws.ChangePasswordAction@260d2779 [pattern=UrlPattern{inclusions=[/api/users/change_password], exclusions=[]}]
+2026.03.12 15:08:34 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.plugins.PluginsRiskConsentFilter@1eabd910 [pattern=UrlPattern{inclusions=[/*], exclusions=[*.css, ...]}]
+2026.03.12 15:08:35 INFO  web[][o.s.s.p.p.PlatformLevelStartup] Running Community Edition
+2026.03.12 15:08:39 INFO  web[][o.s.s.p.Platform] Web Server is operational
+2026.03.12 16:14:47 INFO  web[][o.s.p.ProcessEntryPoint] Starting Web Server
+2026.03.12 16:14:47 INFO  web[][o.s.s.a.TomcatHttpConnectorFactory] Starting Tomcat on port 9000
+2026.03.12 16:14:48 WARN  web[][o.a.c.c.StandardHost] appBase on host [localhost] is a parent folder of CATALINA_BASE, which is a bad idea
+2026.03.12 16:14:50 INFO  web[][o.s.s.p.LogServerVersion] SonarQube Server / 26.3.0.120487 / 358ce654b5db4f1b2459698408d9ef11738028b6
+2026.03.12 16:14:50 INFO  web[][o.s.d.DefaultDatabase] Create JDBC data source for jdbc:postgresql://sonar-db:5432/sonarqube
+2026.03.12 16:14:50 INFO  web[][c.z.h.HikariDataSource] HikariPool-1 - Starting...
+2026.03.12 16:14:51 INFO  web[][c.z.h.p.HikariPool] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@4f453e63
+2026.03.12 16:14:51 INFO  web[][c.z.h.HikariDataSource] HikariPool-1 - Start completed.
+2026.03.12 16:14:55 INFO  web[][o.s.s.p.ServerFileSystemImpl] SonarQube home: /opt/sonarqube
+2026.03.12 16:14:55 INFO  web[][o.s.s.u.SystemPasscodeImpl] System authentication by passcode is disabled
+2026.03.12 16:14:56 INFO  web[][o.s.s.p.ServerPluginManager] Deploy C# Code Quality and Security / 10.19.0.132793 / 0cda5ff30c75dfb5592de4e28477eb7b8cafdec0
+2026.03.12 16:14:56 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Clean as You Code / 2.6.0.3665 / 55c5ecf4a75806328950c2526ed2660a69e5376b
+2026.03.12 16:14:56 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Flex Code Quality and Security / 2.16.0.6009 / 0744c7c016f9a139d4440b200715bddef86da8d4
+2026.03.12 16:14:56 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Go Code Quality and Security / 1.33.0.5387 / 51480ad48b9197f7d397be98eb8ff6559fafc8bb
+2026.03.12 16:14:56 INFO  web[][o.s.s.p.ServerPluginManager] Deploy HTML Code Quality and Security / 3.24.0.7341 / a14e4c2e9307b6649ee4ed1dae05cf4a8dea1461
+2026.03.12 16:14:56 INFO  web[][o.s.s.p.ServerPluginManager] Deploy IaC Code Quality and Security / 2.6.1.19203 / null
+2026.03.12 16:14:56 INFO  web[][o.s.s.p.ServerPluginManager] Deploy JaCoCo / 1.4.0.4946 / 6f20b27e834345cfd11e45e0425ca4b791ac9749
+2026.03.12 16:14:56 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Java Advanced Code Quality Analyzer / 8.16.3.1589 / 5adbbee8f35af5b7671a7e04b7fe9682187ee7c6
+2026.03.12 16:14:56 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Java Code Quality and Security / 8.24.0.42567 / 9444b205639f9873645b17975648d824b1780fc7
+2026.03.12 16:14:56 INFO  web[][o.s.s.p.ServerPluginManager] Deploy JavaScript/TypeScript/CSS Code Quality and Security / 11.8.0.37897 / c22075fe2504fd2dcf76e69232fe1b55a8bd1542
+2026.03.12 16:14:56 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Kotlin Code Quality and Security / 3.4.0.8957 / 1283949fe4a89873c8414529bf4421403aa4bfeb
+2026.03.12 16:14:56 INFO  web[][o.s.s.p.ServerPluginManager] Deploy PHP Code Quality and Security / 3.54.0.15452 / null
+2026.03.12 16:14:56 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Python Code Quality and Security / 5.18.0.31561 / 8d44684a869ce9601dfe0f9fc03882af9f5536b7
+2026.03.12 16:14:56 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Ruby Code Quality and Security / 1.22.0.1992 / 0fc5990784a5d40863a40ce21cd4258a0c05e4a1
+2026.03.12 16:14:56 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Rust Code Quality and Security / 1.3.0.2446 / null
+2026.03.12 16:14:56 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Scala Code Quality and Security / 1.21.0.1997 / 1791ad800245ba133bce689b6650f95330c035eb
+2026.03.12 16:14:56 INFO  web[][o.s.s.p.ServerPluginManager] Deploy Text Code Quality and Security / 2.41.0.10709 / null
+2026.03.12 16:14:56 INFO  web[][o.s.s.p.ServerPluginManager] Deploy VB.NET Code Quality and Security / 10.19.0.132793 / 0cda5ff30c75dfb5592de4e28477eb7b8cafdec0
+2026.03.12 16:14:56 INFO  web[][o.s.s.p.ServerPluginManager] Deploy XML Code Quality and Security / 2.16.0.7616 / 3a1ad4a42cbdde65f7943b28e4ff3b86a2033f50
+2026.03.12 16:15:00 INFO  web[][o.s.s.p.d.m.c.PostgresCharsetHandler] Verify that database charset supports UTF8
+2026.03.12 16:15:01 INFO  web[][o.s.s.e.EsClientProvider] Connected to local Elasticsearch: [http://localhost:9001]
+2026.03.12 16:15:01 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.WebServiceFilter@3313463c [pattern=UrlPattern{inclusions=[/api/system/migrate_db.*, ...], exclusions=[/api/components/update_key, ...]}]
+2026.03.12 16:15:01 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.NoCacheFilter@3a5b7d7e [pattern=UrlPattern{inclusions=[/api/v2/*], exclusions=[]}]
+2026.03.12 16:15:01 INFO  web[][o.s.s.p.DetectPluginChange] Detect plugin changes
+2026.03.12 16:15:02 INFO  web[][o.s.s.p.DetectPluginChange] No plugin change detected
+2026.03.12 16:15:02 INFO  web[][o.s.s.s.PropertiesDBCleaner] Clean up properties from db
+2026.03.12 16:15:05 INFO  web[][o.h.v.i.util.Version] HV000001: Hibernate Validator 9.1.0.Final
+2026.03.12 16:15:06 INFO  web[][o.s.s.s.LogServerId] Server ID: 74C15348-AZzDfltj02Or3HrAE0iS
+2026.03.12 16:15:06 INFO  web[][o.o.c.c.InitializationService] Initializing OpenSAML using the Java Services API
+2026.03.12 16:15:07 INFO  web[][o.o.x.a.AlgorithmRegistry] Algorithm failed runtime support check, will not be usable: http://www.w3.org/2001/04/xmlenc#ripemd160
+2026.03.12 16:15:07 INFO  web[][o.o.x.a.AlgorithmRegistry] Algorithm failed runtime support check, will not be usable: http://www.w3.org/2001/04/xmldsig-more#hmac-ripemd160
+2026.03.12 16:15:07 INFO  web[][o.o.x.a.AlgorithmRegistry] Algorithm failed runtime support check, will not be usable: http://www.w3.org/2001/04/xmldsig-more#rsa-ripemd160
+2026.03.12 16:15:07 WARN  web[][o.s.s.a.LogOAuthWarning] For security reasons, OAuth authentication should use HTTPS. You should set the property 'Administration > Configuration > Server base URL' to an HTTPS URL.
+2026.03.12 16:15:07 INFO  web[][o.s.s.p.UpdateCenterClient] Update center: https://downloads.sonarsource.com/sonarqube/update/update-center.properties
+2026.03.12 16:15:10 INFO  web[][o.s.s.n.NotificationDaemon] Notification service started (delay 60 sec.)
+2026.03.12 16:15:10 INFO  web[][o.s.s.a.p.ExpiredSessionsCleaner] Purge of expired session tokens has removed 0 elements
+2026.03.12 16:15:10 INFO  web[][o.s.s.a.p.ExpiredSessionsCleaner] Purge of expired SAML message ids has removed 0 elements
+2026.03.12 16:15:10 INFO  web[][o.s.t.TelemetryDaemon] Sharing of SonarQube statistics is enabled.
+2026.03.12 16:15:15 INFO  web[][o.s.s.s.RegisterPermissionTemplates] Register permission templates
+2026.03.12 16:15:16 INFO  web[][o.s.s.s.RenameDeprecatedPropertyKeys] Rename deprecated property keys
+2026.03.12 16:15:16 INFO  web[][o.s.s.s.RegisterPlugins] Register plugins
+2026.03.12 16:15:16 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.SonarQubeIdeConnectionFilter@5b102c1 [pattern=UrlPattern{inclusions=[/api/*], exclusions=[/api/v2/*]}]
+2026.03.12 16:15:16 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.WebServiceFilter@26627fa4 [pattern=UrlPattern{inclusions=[/api/issues/delete_comment.*, ...], exclusions=[/api/authentication/login.*, ...]}]
+2026.03.12 16:15:16 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.NoCacheFilter@5d7c6f27 [pattern=UrlPattern{inclusions=[/api/v2/*], exclusions=[]}]
+2026.03.12 16:15:16 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.platform.web.WebServiceReroutingFilter@d215947 [pattern=UrlPattern{inclusions=[/api/components/bulk_update_key, ...], exclusions=[]}]
+2026.03.12 16:15:16 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.DefaultAdminCredentialsVerifierFilter@8be528 [pattern=UrlPattern{inclusions=[/*], exclusions=[*.css, ...]}]
+2026.03.12 16:15:16 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.InitFilter@352135c2 [pattern=UrlPattern{inclusions=[/sessions/init/*], exclusions=[]}]
+2026.03.12 16:15:16 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.SamlValidationRedirectionFilter@b9a7116 [pattern=UrlPattern{inclusions=[/oauth2/callback/saml], exclusions=[]}]
+2026.03.12 16:15:16 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.OAuth2CallbackFilter@cf6fa43 [pattern=UrlPattern{inclusions=[/oauth2/callback/*], exclusions=[]}]
+2026.03.12 16:15:16 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.ResetPasswordFilter@538bec50 [pattern=UrlPattern{inclusions=[/*], exclusions=[*.css, ...]}]
+2026.03.12 16:15:16 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.ws.LoginAction@3ffcfd70 [pattern=UrlPattern{inclusions=[/api/authentication/login], exclusions=[]}]
+2026.03.12 16:15:16 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.ws.LogoutAction@54c7420d [pattern=UrlPattern{inclusions=[/api/authentication/logout], exclusions=[]}]
+2026.03.12 16:15:16 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.authentication.ws.ValidateAction@2dd2f31 [pattern=UrlPattern{inclusions=[/api/authentication/validate], exclusions=[]}]
+2026.03.12 16:15:16 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.saml.ws.ValidationInitAction@6116a1af [pattern=UrlPattern{inclusions=[/saml/validation_init], exclusions=[]}]
+2026.03.12 16:15:16 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.saml.ws.ValidationAction@5aefce1c [pattern=UrlPattern{inclusions=[/saml/validation], exclusions=[]}]
+2026.03.12 16:15:16 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.user.ws.ChangePasswordAction@6fb84cc6 [pattern=UrlPattern{inclusions=[/api/users/change_password], exclusions=[]}]
+2026.03.12 16:15:16 INFO  web[][o.s.s.p.w.MasterServletFilter] Initializing servlet filter org.sonar.server.plugins.PluginsRiskConsentFilter@377282e6 [pattern=UrlPattern{inclusions=[/*], exclusions=[*.css, ...]}]
+2026.03.12 16:15:16 INFO  web[][o.s.s.p.p.PlatformLevelStartup] Running Community Edition
+2026.03.12 16:15:18 INFO  web[][o.s.s.p.Platform] Web Server is operational
